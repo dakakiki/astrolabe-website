@@ -1,6 +1,6 @@
 # AstroLabe — WordPress tema
 
-Tema prezentacionog sajta `astrolabe.online`, napravljena iz odobrenog prototipa (`prototype/` u ovom repou). Logo A (Rete), tokeni boja i fontovi isti kao u aplikaciji, noćna i dnevna tema.
+Tema prezentacionog sajta `astrolabepractice.com`, napravljena iz odobrenog prototipa (`prototype/` u ovom repou). Logo A (Rete), tokeni boja i fontovi isti kao u aplikaciji, noćna i dnevna tema.
 
 Klasična PHP tema, bez build koraka. Zahtevi: WordPress 6.5+ (provereno na 7.1.3), PHP 8.1+, **Advanced Custom Fields (free) 6.1+** (provereno na 6.8.10).
 
@@ -51,7 +51,7 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 
 - Na sajtu su dva paketa, **Solo** i **Professional** (spec 07 aplikacije, „Raspored funkcija po paketima“). **Studio** je nacrt (draft) dok se ne naprave timovi; u `inc/defaults.php` ima `'draft' => true`, pa ga „Create editable copies“ pravi kao nacrt i ne prikazuje se ni iz podrazumevanih vrednosti.
 - Glavni put je i dalje trial („Start your free trial“ u baneru iznad paketa). Paket sa poljem **Freemius plan ID** (Solo 83182, Professional 83183) dobija i sporedno dugme „Buy {paket}“ koje u istoj kartici otvara Freemius-ov hostovani checkout: `https://checkout.freemius.com/product/{product}/plan/{plan}/?billing_cycle=monthly&currency=eur` (`astrolabe_checkout_url()`; mesečno/godišnje se bira u checkout-u). Bez JS-a i bez ključeva — na sajt nikad ne ide nijedan Freemius ključ ni sandbox token.
-- Posle plaćanja Freemius vodi kupca na `https://app.astrolabe.online/billing/claim` (podešava se u Freemius-u), gde se prijavi ili registruje i paket se veže za praksu.
+- Posle plaćanja Freemius vodi kupca na `https://app.astrolabepractice.com/billing/claim` (podešava se u Freemius-u), gde se prijavi ili registruje i paket se veže za praksu.
 - Cene su bez PDV-a: napomena ispod paketa kaže „+ VAT where applicable“, automatsku obnovu i otkazivanje do kraja plaćenog perioda. Povraćaj novca se ne pominje.
 
 ## Analitika (bez banera za kolačiće)

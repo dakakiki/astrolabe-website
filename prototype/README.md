@@ -1,6 +1,6 @@
 # AstroLabe — prototip prezentacionog sajta
 
-Statičan prototip sajta `astrolabe.online` i predlog logotipa. Bez servera i build koraka: otvori `index.html` u browseru (dvoklik). Fontovi se učitavaju sa Bunny Fonts, pa su tačni samo kada je računar na mreži.
+Statičan prototip sajta `astrolabepractice.com` i predlog logotipa. Bez servera i build koraka: otvori `index.html` u browseru (dvoklik). Fontovi se učitavaju sa Bunny Fonts, pa su tačni samo kada je računar na mreži.
 
 ## Šta je ovde
 
@@ -38,7 +38,7 @@ Statičan prototip sajta `astrolabe.online` i predlog logotipa. Bez servera i bu
 
 ## Otvoreno
 
-- Adresa za kontakt (u prototipu `hello@astrolabe.online`) i naziv radnje u futeru (`[Business name]`) — u temi su to polja u Customizer-u.
+- Adresa za kontakt (u prototipu `hello@astrolabepractice.com`) i naziv radnje u futeru (`[Business name]`) — u temi su to polja u Customizer-u.
 - Politika privatnosti samog sajta (analitika; forme za betu više nema); dok je nema, link vodi na Privacy aplikacije.
 - Analitika: preporuka Koko Analytics u režimu bez kolačića (vidi README teme).
 

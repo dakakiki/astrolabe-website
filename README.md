@@ -1,6 +1,6 @@
 # AstroLabe — presentation site
 
-The public site of [AstroLabe](https://astrolabe.online), practice management for professional astrologers. The app itself is a separate project (`app.astrolabe.online`); this site only links to it.
+The public site of [AstroLabe](https://astrolabepractice.com), practice management for professional astrologers. The app itself is a separate project (`app.astrolabepractice.com`); this site only links to it.
 
 | Folder | What it is |
 |---|---|

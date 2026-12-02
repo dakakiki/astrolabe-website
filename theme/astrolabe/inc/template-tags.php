@@ -66,8 +66,8 @@ function astrolabe_mark( string $class = 'mark', string $label = '' ): string {
 /** A theme setting from the Customizer, with its default. */
 function astrolabe_setting( string $key ): string {
 	$defaults = array(
-		'app_url'          => 'https://app.astrolabe.online',
-		'contact_email'    => 'hello@astrolabe.online',
+		'app_url'          => 'https://app.astrolabepractice.com',
+		'contact_email'    => 'hello@astrolabepractice.com',
 		'business'         => '[Business name], Serbia',
 		'footer_note'      => 'No ads. No tracking. No selling data.',
 		'freemius_product' => '47233',
