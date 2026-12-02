@@ -16,7 +16,7 @@
                 "class": "",
                 "id": ""
             },
-            "placeholder": "Planned",
+            "placeholder": "Most practices",
             "default_value": "",
             "maxlength": "",
             "prepend": "",
@@ -121,6 +121,28 @@
             "default_value": 0,
             "ui_on_text": "",
             "ui_off_text": ""
+        },
+        {
+            "key": "field_astro_plan_freemius_plan_id",
+            "label": "Freemius plan ID",
+            "name": "freemius_plan_id",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Adds a \"Buy\" button that opens the Freemius checkout for this plan. Empty: no button.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 1,
+            "max": "",
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -144,5 +166,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1791537873
+    "modified": 1796209087
 }

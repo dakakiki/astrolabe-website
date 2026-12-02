@@ -301,6 +301,12 @@ p {
     border-color: transparent;
 }
 
+.btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
 .btn-sm {
     height: 36px;
     padding: 0 14px;
@@ -1267,11 +1273,13 @@ p {
 
 .plans {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--plans, 3), minmax(0, 1fr));
     gap: 18px;
 }
 
 .plan {
+    display: flex;
+    flex-direction: column;
     padding: 28px 26px;
     border-radius: 14px;
     border: 1px solid var(--line-soft);
@@ -1333,11 +1341,22 @@ p {
     color: var(--ink-4);
 }
 
+/* Secondary to the trial: buying right away, at the foot of the card. */
+.plan-foot {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.plan-foot .btn {
+    width: 100%;
+}
+
 .pricing-note {
     margin-top: 18px;
     font-size: 13.5px;
     color: var(--ink-4);
     text-align: center;
+    text-wrap: balance;
 }
 
 /* ---------------- Free trial ---------------- */

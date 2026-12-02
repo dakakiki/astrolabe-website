@@ -66,13 +66,14 @@ function astrolabe_mark( string $class = 'mark', string $label = '' ): string {
 /** A theme setting from the Customizer, with its default. */
 function astrolabe_setting( string $key ): string {
 	$defaults = array(
-		'app_url'       => 'https://app.astrolabe.online',
-		'contact_email' => 'hello@astrolabe.online',
-		'business'      => '[Business name], Serbia',
-		'footer_note'   => 'No ads. No tracking. No selling data.',
+		'app_url'          => 'https://app.astrolabe.online',
+		'contact_email'    => 'hello@astrolabe.online',
+		'business'         => '[Business name], Serbia',
+		'footer_note'      => 'No ads. No tracking. No selling data.',
+		'freemius_product' => '47233',
 	);
 	$value = get_theme_mod( 'astrolabe_' . $key, $defaults[ $key ] ?? '' );
-	return is_string( $value ) ? $value : '';
+	return is_scalar( $value ) ? (string) $value : '';
 }
 
 /** A page of the app, e.g. astrolabe_app_url( '/legal/terms' ). */
@@ -83,6 +84,24 @@ function astrolabe_app_url( string $path = '' ): string {
 /** Where every "Start your free trial" button goes: the app's registration. */
 function astrolabe_signup_url(): string {
 	return astrolabe_app_url( '/register' );
+}
+
+/**
+ * Freemius' hosted checkout for one plan, or '' without a product or plan id.
+ * Monthly by default; the checkout itself switches to yearly. No keys needed.
+ */
+function astrolabe_checkout_url( int $plan_id ): string {
+	$product = absint( astrolabe_setting( 'freemius_product' ) );
+	if ( ! $product || $plan_id < 1 ) {
+		return '';
+	}
+	return add_query_arg(
+		array(
+			'billing_cycle' => 'monthly',
+			'currency'      => 'eur',
+		),
+		sprintf( 'https://checkout.freemius.com/product/%d/plan/%d/', $product, $plan_id )
+	);
 }
 
 /** The site's own privacy page if one is set, otherwise the app's. */
@@ -114,13 +133,19 @@ function astrolabe_items( string $type ): array {
 		)
 	);
 	if ( ! $posts ) {
-		return astrolabe_defaults()[ $type ] ?? array();
+		// Defaults marked as drafts are only seeded (as drafts), never shown.
+		return array_values(
+			array_filter(
+				astrolabe_defaults()[ $type ] ?? array(),
+				static fn( array $item ): bool => empty( $item['draft'] )
+			)
+		);
 	}
 
 	$fields = array(
 		'feature' => array( 'icon', 'text' ),
 		'trust'   => array( 'icon', 'text' ),
-		'plan'    => array( 'tag', 'for', 'price', 'period', 'yearly', 'featured' ),
+		'plan'    => array( 'tag', 'for', 'price', 'period', 'yearly', 'featured', 'freemius_plan_id' ),
 		'faq'     => array(),
 	);
 
@@ -135,7 +160,8 @@ function astrolabe_items( string $type ): array {
 				$item['answer'] = apply_filters( 'the_content', $post->post_content );
 			}
 			if ( 'plan' === $type ) {
-				$item['featured'] = (bool) $item['featured'];
+				$item['featured']         = (bool) $item['featured'];
+				$item['freemius_plan_id'] = absint( $item['freemius_plan_id'] );
 			}
 			return $item;
 		},

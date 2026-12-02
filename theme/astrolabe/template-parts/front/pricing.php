@@ -2,6 +2,10 @@
 /**
  * Pricing: the free trial, and the plans (Site content → Plans).
  *
+ * The trial is the main way in. A plan with a Freemius plan ID also gets a
+ * "Buy" button to Freemius' hosted checkout, for those who want to buy now;
+ * after paying they sign in or register in the app and the plan attaches.
+ *
  * @package AstroLabe
  */
 
@@ -30,7 +34,7 @@ $tagged = (bool) array_filter( array_column( $plans, 'tag' ) );
 			<a class="btn btn-primary" href="<?php echo esc_url( astrolabe_signup_url() ); ?>"><?php echo esc_html( $s['banner_cta'] ); ?></a>
 		</div>
 		<?php if ( $plans ) : ?>
-			<div class="plans">
+			<div class="plans" style="--plans: <?php echo (int) min( count( $plans ), 3 ); ?>">
 				<?php foreach ( $plans as $plan ) : ?>
 					<div class="plan<?php echo $plan['featured'] ? ' featured' : ''; ?>">
 						<?php if ( $plan['tag'] ) : ?>
@@ -43,6 +47,18 @@ $tagged = (bool) array_filter( array_column( $plans, 'tag' ) );
 						<div class="price"><b><?php echo esc_html( $plan['price'] ); ?></b><span><?php echo esc_html( $plan['period'] ); ?></span></div>
 						<?php if ( $plan['yearly'] ) : ?>
 							<div class="yearly"><?php echo esc_html( $plan['yearly'] ); ?></div>
+						<?php endif; ?>
+						<?php $checkout = astrolabe_checkout_url( (int) ( $plan['freemius_plan_id'] ?? 0 ) ); ?>
+						<?php if ( $checkout ) : ?>
+							<div class="plan-foot">
+								<a class="btn" href="<?php echo esc_url( $checkout ); ?>" rel="nofollow">
+									<?php echo astrolabe_icon( 'payment' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php
+									/* translators: %s: plan name */
+									echo esc_html( sprintf( __( 'Buy %s', 'astrolabe' ), $plan['title'] ) );
+									?>
+								</a>
+							</div>
 						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>

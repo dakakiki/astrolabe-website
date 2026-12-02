@@ -60,11 +60,11 @@ function astrolabe_defaults(): array {
 			'pricing'  => array(
 				'eyebrow'      => 'Pricing',
 				'title'        => 'Try it first. <em>Then choose a plan.</em>',
-				'lede'         => 'Every practice starts with 14 free days. Nothing is charged unless you choose a plan.',
+				'lede'         => 'Start with 14 free days, or buy a plan right away. Nothing is charged unless you choose one.',
 				'banner_title' => '14-day free trial — no card',
 				'banner_text'  => 'Work with up to 5 clients and see whether AstroLabe fits the way you work.',
 				'banner_cta'   => 'Start your free trial',
-				'note'         => 'Prices in euros. Monthly or yearly — the yearly plan costs about ten months.',
+				'note'         => 'Prices in euros + VAT where applicable. Monthly or yearly — a year costs the same as ten months. Plans renew automatically; cancel any time and your plan runs to the end of the paid period.',
 			),
 			'trial'    => array(
 				'eyebrow'    => 'Free trial',
@@ -72,7 +72,7 @@ function astrolabe_defaults(): array {
 				'text'       => 'Create an account in a minute and work with AstroLabe for 14 days. No card, nothing to install.',
 				'steps'      => "Create your account with your email and a password, then confirm the address.\nFor 14 days, add up to 5 clients and work with their charts, transits, consultations, notes, calendar and payments.\nChoose a plan to carry on with everything you entered. Without one, nothing is charged: your practice stays readable and you can export all of it.",
 				'card_title' => '14 days, free',
-				'facts'      => "No card needed\nUp to 5 clients\nUp to 30 chart calculations a day\nClient portal and chart snapshots come with a plan",
+				'facts'      => "No card needed\nUp to 5 clients\nUp to 30 chart calculations a day\nChart snapshots come with a plan, the client portal with Professional",
 				'cta'        => 'Start your free trial',
 			),
 			'faq'      => array(
@@ -108,9 +108,10 @@ function astrolabe_defaults(): array {
 		),
 
 		'plan'     => array(
-			array( 'title' => 'Solo', 'tag' => '', 'for' => 'For an astrologer working on their own.', 'price' => '€19', 'period' => '/ month', 'yearly' => 'or €190 a year', 'featured' => false ),
-			array( 'title' => 'Professional', 'tag' => 'Most practices', 'for' => 'For an active practice with clients near and far.', 'price' => '€29', 'period' => '/ month', 'yearly' => 'or €290 a year', 'featured' => true ),
-			array( 'title' => 'Studio', 'tag' => '', 'for' => 'For several astrologers under one roof.', 'price' => '€49', 'period' => '/ month', 'yearly' => 'or €490 a year', 'featured' => false ),
+			array( 'title' => 'Solo', 'tag' => '', 'for' => 'All the astrology and your whole practice — charts, transits, synastry, consultations, calendar, tasks and payments. Unlimited clients.', 'price' => '€19', 'period' => '/ month', 'yearly' => 'or €190 a year', 'featured' => false, 'freemius_plan_id' => 83182 ),
+			array( 'title' => 'Professional', 'tag' => 'Most practices', 'for' => 'Everything in Solo, plus a client portal with your branding — invitations, shared notes and files, online booking and an app for your clients.', 'price' => '€29', 'period' => '/ month', 'yearly' => 'or €290 a year', 'featured' => true, 'freemius_plan_id' => 83183 ),
+			// Not sold until teams exist: seeded as a draft, never shown from the defaults.
+			array( 'title' => 'Studio', 'tag' => '', 'for' => 'For several astrologers under one roof.', 'price' => '€49', 'period' => '/ month', 'yearly' => 'or €490 a year', 'featured' => false, 'draft' => true ),
 		),
 
 		'faq'      => array(
@@ -124,7 +125,7 @@ function astrolabe_defaults(): array {
 			),
 			array(
 				'title'  => 'Can my clients sign in?',
-				'answer' => '<p>Yes, when you invite them. Each invited client gets a private client portal with your practice’s name, logo and colour. They sign in with a link or a code sent to their email — no password — and see their appointments and the notes and files you choose to share.</p><p>They can also book, move or cancel appointments within your rules: your working hours and time off, how much notice you need and until when changes are allowed. You can confirm each booking yourself. Your workspace stays private; clients never see your notes or anyone else.</p>',
+				'answer' => '<p>Yes, on the Professional plan, when you invite them. Each invited client gets a private client portal with your practice’s name, logo and colour. They sign in with a link or a code sent to their email — no password — and see their appointments and the notes and files you choose to share.</p><p>They can also book, move or cancel appointments within your rules: your working hours and time off, how much notice you need and until when changes are allowed. You can confirm each booking yourself. Your workspace stays private; clients never see your notes or anyone else.</p>',
 			),
 			array(
 				'title'  => 'What happens to my data if I leave?',
@@ -136,7 +137,7 @@ function astrolabe_defaults(): array {
 			),
 			array(
 				'title'  => 'What happens when the trial ends?',
-				'answer' => '<p>Choose a plan — from €19 a month, or €190 a year — and carry on with everything you entered. If you do not, nothing is charged: you gave us no card. Your practice becomes read-only, so you can still sign in, look things up and export all of it, and choosing a plan later opens it again.</p>',
+				'answer' => '<p>Choose a plan and carry on with everything you entered. If you do not, nothing is charged — you never gave us a card. Your practice becomes read-only: you can still sign in, look things up, export all of it or delete it.</p><p>After 90 days without a plan, its deletion is scheduled, and you have 30 more days to choose one. Nothing is deleted before then, and choosing a plan opens your practice again with all its data.</p>',
 			),
 		),
 

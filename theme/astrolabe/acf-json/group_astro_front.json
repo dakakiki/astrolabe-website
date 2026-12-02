@@ -776,7 +776,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "placeholder": "Every practice starts with 14 free days. Nothing is charged unless you choose a plan.",
+                    "placeholder": "Start with 14 free days, or buy a plan right away. Nothing is charged unless you choose one.",
                     "rows": 3,
                     "new_lines": "",
                     "default_value": "",
@@ -860,7 +860,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "placeholder": "Prices in euros. Monthly or yearly — the yearly plan costs about ten months.",
+                    "placeholder": "Prices in euros + VAT where applicable. Monthly or yearly — a year costs the same as ten months. Plans renew automatically; cancel any time and your plan runs to the end of the paid period.",
                     "rows": 3,
                     "new_lines": "",
                     "default_value": "",
@@ -1022,7 +1022,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "placeholder": "No card needed\nUp to 5 clients\nUp to 30 chart calculations a day\nClient portal and chart snapshots come with a plan",
+                    "placeholder": "No card needed\nUp to 5 clients\nUp to 30 chart calculations a day\nChart snapshots come with a plan, the client portal with Professional",
                     "rows": 3,
                     "new_lines": "",
                     "default_value": "",
@@ -1260,5 +1260,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794578474
+    "modified": 1796208993
 }

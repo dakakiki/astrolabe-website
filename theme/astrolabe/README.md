@@ -11,7 +11,7 @@ Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni
 | Fajl | Šta je |
 |---|---|
 | `group_astro_front.json` | **Front page sections** — tabovi sa tekstovima sekcija na početnoj stranici |
-| `group_astro_feature.json`, `group_astro_trust.json`, `group_astro_plan.json` | Polja stavki: ikonica i tekst; za paket oznaka, cena, period, godišnja cena, istaknut |
+| `group_astro_feature.json`, `group_astro_trust.json`, `group_astro_plan.json` | Polja stavki: ikonica i tekst; za paket oznaka, cena, period, godišnja cena, istaknut, Freemius plan ID |
 | `post_type_astro_feature.json`, `_trust`, `_plan`, `_faq` | **ACF tipovi sadržaja** Features, Privacy points, Plans, Questions (u meniju *Site content*) |
 
 - Sve se vidi u **ACF → Field Groups** i **ACF → Post Types** i tamo se menja; ACF izmene upisuje nazad u `acf-json/` (`inc/acf.php` postavlja putanje).
@@ -24,7 +24,7 @@ Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni
 2. **ACF → Field Groups / Post Types → Sync available → Sync.**
 3. Stranica „Home“ kao početna: Settings → Reading → *A static page*.
 4. **Site content → Create editable copies of the defaults** — funkcije, tačke privatnosti, paketi i pitanja postaju stavke koje se menjaju i ređaju (polje *Order*).
-5. **Appearance → Customize → AstroLabe:** adresa aplikacije (na nju vode „Sign in“, „Start free trial“ → `/register` i pravni linkovi), kontakt mejl, naziv radnje u futeru, napomena u futeru.
+5. **Appearance → Customize → AstroLabe:** adresa aplikacije (na nju vode „Sign in“, „Start free trial“ → `/register` i pravni linkovi), kontakt mejl, naziv radnje u futeru, napomena u futeru, Freemius product ID (podrazumevano 47233).
 6. Po želji: Settings → Privacy (stranica politike privatnosti sajta; dok nije objavljena, linkovi vode na Privacy aplikacije), Settings → General (naziv i podnaslov sajta idu u naslov kartice).
 
 Lokalno je ovo već urađeno (9. 10. 2026): sync, „Home“ (ID 87) kao početna, 24 stavke.
@@ -44,8 +44,15 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 ## Free trial (umesto prijave za betu, 13. 11. 2026)
 
 - Zatvorene bete nema: sva dugmad („Start your free trial“ u hero-u, ceni, sekciji *Free trial* i na kraju, „Start free trial“ u zaglavlju i futeru) vode na registraciju u aplikaciji — `astrolabe_signup_url()` = adresa aplikacije + `/register`.
-- Sekcija `#trial` (`template-parts/front/trial.php`, ACF tab *Free trial*) objašnjava trial: 14 dana bez kartice, do 5 klijenata, do 30 proračuna dnevno, portal i snimak karte uz paket; posle triala praksa samo za čitanje. **Tekst mora ostati u skladu sa pravilima u aplikaciji** (spec 07, „Trial“).
+- Sekcija `#trial` (`template-parts/front/trial.php`, ACF tab *Free trial*) objašnjava trial: 14 dana bez kartice, do 5 klijenata, do 30 proračuna dnevno, snimak karte uz paket, portal uz Professional; posle triala praksa samo za čitanje. **Tekst mora ostati u skladu sa pravilima u aplikaciji** (spec 07, „Trial“).
 - Forma za prijavu, tip sadržaja *Beta requests* (`inc/beta-requests.php`) i podešavanje „Beta requests go to“ su uklonjeni; sajt više ne prikuplja lične podatke.
+
+## Paketi i kupovina na sajtu (B3, 2. 12. 2026)
+
+- Na sajtu su dva paketa, **Solo** i **Professional** (spec 07 aplikacije, „Raspored funkcija po paketima“). **Studio** je nacrt (draft) dok se ne naprave timovi; u `inc/defaults.php` ima `'draft' => true`, pa ga „Create editable copies“ pravi kao nacrt i ne prikazuje se ni iz podrazumevanih vrednosti.
+- Glavni put je i dalje trial („Start your free trial“ u baneru iznad paketa). Paket sa poljem **Freemius plan ID** (Solo 83182, Professional 83183) dobija i sporedno dugme „Buy {paket}“ koje u istoj kartici otvara Freemius-ov hostovani checkout: `https://checkout.freemius.com/product/{product}/plan/{plan}/?billing_cycle=monthly&currency=eur` (`astrolabe_checkout_url()`; mesečno/godišnje se bira u checkout-u). Bez JS-a i bez ključeva — na sajt nikad ne ide nijedan Freemius ključ ni sandbox token.
+- Posle plaćanja Freemius vodi kupca na `https://app.astrolabe.online/billing/claim` (podešava se u Freemius-u), gde se prijavi ili registruje i paket se veže za praksu.
+- Cene su bez PDV-a: napomena ispod paketa kaže „+ VAT where applicable“, automatsku obnovu i otkazivanje do kraja plaćenog perioda. Povraćaj novca se ne pominje.
 
 ## Analitika (bez banera za kolačiće)
 

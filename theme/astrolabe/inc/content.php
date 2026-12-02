@@ -118,7 +118,7 @@ function astrolabe_seed_lists(): int {
 			$id = wp_insert_post(
 				array(
 					'post_type'    => 'astro_' . $key,
-					'post_status'  => 'publish',
+					'post_status'  => empty( $item['draft'] ) ? 'publish' : 'draft',
 					'post_title'   => $item['title'],
 					'post_content' => $item['answer'] ?? '',
 					'menu_order'   => $order + 1,
@@ -130,7 +130,7 @@ function astrolabe_seed_lists(): int {
 			}
 			++$created;
 			foreach ( $item as $field => $value ) {
-				if ( in_array( $field, array( 'title', 'answer' ), true ) ) {
+				if ( in_array( $field, array( 'title', 'answer', 'draft' ), true ) ) {
 					continue;
 				}
 				update_post_meta( $id, $field, is_bool( $value ) ? (int) $value : $value );
