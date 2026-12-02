@@ -68,7 +68,7 @@ function astrolabe_setting( string $key ): string {
 	$defaults = array(
 		'app_url'          => 'https://app.astrolabepractice.com',
 		'contact_email'    => 'hello@astrolabepractice.com',
-		'business'         => '[Business name], Serbia',
+		'business'         => 'AstroLabe Practice',
 		'footer_note'      => 'No ads. No tracking. No selling data.',
 		'freemius_product' => '47233',
 	);
@@ -104,10 +104,9 @@ function astrolabe_checkout_url( int $plan_id ): string {
 	);
 }
 
-/** The site's own privacy page if one is set, otherwise the app's. */
+/** The Privacy Policy on this site (inc/legal.php); it covers the website too. */
 function astrolabe_privacy_url(): string {
-	$url = get_privacy_policy_url();
-	return $url ? $url : astrolabe_app_url( '/legal/privacy' );
+	return astrolabe_legal_url( 'privacy' );
 }
 
 /** A link to a section of the front page, from any page. */

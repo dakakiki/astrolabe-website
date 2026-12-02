@@ -55,7 +55,7 @@ $astrolabe_email = astrolabe_setting( 'contact_email' );
 				</div>
 			</div>
 			<div class="footer-base">
-				<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> AstroLabe · <?php echo esc_html( astrolabe_setting( 'business' ) ); ?></span>
+				<span>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . astrolabe_setting( 'business' ) ); ?></span>
 				<span><?php echo esc_html( astrolabe_setting( 'footer_note' ) ); ?></span>
 			</div>
 		</div>

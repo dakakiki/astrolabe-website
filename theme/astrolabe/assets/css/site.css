@@ -1591,6 +1591,12 @@ p {
     gap: 8px;
 }
 
+/* A long address (hello@astrolabepractice.com) wraps instead of widening a phone screen. */
+.footer-grid li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .footer-grid a {
     color: var(--ink-2);
     text-decoration: none;
@@ -2000,6 +2006,108 @@ p {
     .prose .alignwide {
         margin-left: 0;
         margin-right: 0;
+    }
+}
+
+/* ---------------- Legal documents (inc/legal.php, legal.php) ---------------- */
+.legal-doc .page-hero .eyebrow {
+    margin-bottom: 14px;
+}
+
+.legal-version {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--ink-3);
+}
+
+.legal-notice {
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 15px;
+    color: var(--ink-2);
+}
+
+.legal-draft {
+    border-color: var(--warn);
+}
+
+.legal-draft strong {
+    color: var(--ink);
+}
+
+.legal-contents {
+    margin: 26px 0 8px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface);
+}
+
+.legal-contents h2 {
+    font-size: 13px;
+    font-family: inherit;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+}
+
+.legal-contents ol {
+    margin: 12px 0 0;
+    padding-left: 1.4em;
+    columns: 2;
+    column-gap: 32px;
+    font-size: 15px;
+}
+
+.legal-contents li + li {
+    margin-top: 4px;
+}
+
+.legal-text h2 {
+    scroll-margin-top: 90px;
+}
+
+/* Wide tables scroll inside the text instead of widening the page. */
+.legal-text table {
+    display: block;
+    overflow-x: auto;
+}
+
+.legal-foot {
+    padding: 0 0 104px;
+    border-top: 1px solid var(--line-soft);
+    margin-top: -56px;
+    padding-top: 32px;
+    font-size: 15px;
+    color: var(--ink-3);
+}
+
+.legal-foot h2 {
+    font-size: 22px;
+    color: var(--ink);
+}
+
+.legal-versions {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.legal-others {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+@media (max-width: 640px) {
+    .legal-contents ol {
+        columns: 1;
     }
 }
 

@@ -112,9 +112,9 @@ add_action(
 		);
 
 		$fields = array(
-			'app_url'          => array( __( 'App address', 'astrolabe' ), 'url', 'esc_url_raw', 'https://app.astrolabepractice.com', __( 'Sign in, "Start free trial" (/register) and the Terms / DPA links point here.', 'astrolabe' ) ),
+			'app_url'          => array( __( 'App address', 'astrolabe' ), 'url', 'esc_url_raw', 'https://app.astrolabepractice.com', __( 'Sign in and "Start free trial" (/register) point here, and the legal pages (/legal/…) read their text from its API.', 'astrolabe' ) ),
 			'contact_email'    => array( __( 'Contact email', 'astrolabe' ), 'email', 'sanitize_email', 'hello@astrolabepractice.com', __( 'Shown in the footer.', 'astrolabe' ) ),
-			'business'         => array( __( 'Business name (footer)', 'astrolabe' ), 'text', 'sanitize_text_field', '[Business name], Serbia', '' ),
+			'business'         => array( __( 'Name in the footer', 'astrolabe' ), 'text', 'sanitize_text_field', 'AstroLabe Practice', __( 'After "©" and the year.', 'astrolabe' ) ),
 			'footer_note'      => array( __( 'Footer note', 'astrolabe' ), 'text', 'sanitize_text_field', 'No ads. No tracking. No selling data.', __( 'Keep it true: change it if analytics with cookies is ever added.', 'astrolabe' ) ),
 			'freemius_product' => array( __( 'Freemius product ID', 'astrolabe' ), 'number', 'absint', '47233', __( 'The "Buy" buttons of the plans open the Freemius checkout of this product (each plan has its own plan ID). 0 hides them.', 'astrolabe' ) ),
 		);
@@ -156,12 +156,12 @@ function astrolabe_primary_fallback(): void {
 	}
 }
 
-/** Legal links used until a "Footer — legal" menu is assigned. */
+/** Legal links used until a "Footer — legal" menu is assigned: this site's legal pages (inc/legal.php). */
 function astrolabe_legal_fallback(): void {
 	$links = array(
-		astrolabe_privacy_url()              => __( 'Privacy', 'astrolabe' ),
-		astrolabe_app_url( '/legal/terms' ) => __( 'Terms', 'astrolabe' ),
-		astrolabe_app_url( '/legal/dpa' )   => __( 'Data processing', 'astrolabe' ),
+		astrolabe_legal_url( 'privacy' ) => __( 'Privacy', 'astrolabe' ),
+		astrolabe_legal_url( 'terms' )   => __( 'Terms', 'astrolabe' ),
+		astrolabe_legal_url( 'dpa' )     => __( 'Data processing', 'astrolabe' ),
 	);
 	echo '<ul>';
 	foreach ( $links as $url => $label ) {
@@ -185,3 +185,19 @@ function astrolabe_primary_links(): void {
 		printf( '<a href="%s">%s</a>', esc_url( $item->url ), esc_html( $item->title ) );
 	}
 }
+
+/* ---------------- Nothing from other sites but the fonts ---------------- */
+
+// WordPress' emoji script fetches images from s.w.org; the site shows no emoji, and the
+// Privacy Policy names Bunny Fonts as the only other host a visitor's browser talks to.
+add_action(
+	'init',
+	static function (): void {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+		add_filter( 'emoji_svg_url', '__return_false' );
+	}
+);
