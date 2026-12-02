@@ -26,7 +26,7 @@ Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni
 4. **Site content → Create editable copies of the defaults** — funkcije, tačke privatnosti, paketi i pitanja postaju stavke koje se menjaju i ređaju (polje *Order*).
 5. **Appearance → Customize → AstroLabe:** adresa aplikacije (na nju vode „Sign in“ i „Start free trial“ → `/register`, a pravne strane čitaju njen API), kontakt mejl, ime u futeru (podrazumevano „AstroLabe Practice“), napomena u futeru, Freemius product ID (podrazumevano 47233).
 6. **Settings → Permalinks → Save** (ili `wp rewrite flush`) ako `/legal/terms/` daje 404 — tema pravi to pravilo i sama pri uključivanju.
-7. Po želji: Settings → General (naziv i podnaslov sajta idu u naslov kartice). Settings → Privacy se ne koristi: Privacy Policy je strana `/legal/privacy/`.
+7. **Settings → General:** Site Title **„AstroLabe Practice“**, Tagline **„Practice management for professional astrologers“** (idu u naslov kartice; lokalno podešeno 2. 12. 2026). Settings → Privacy se ne koristi: Privacy Policy je strana `/legal/privacy/`.
 
 Lokalno je ovo već urađeno (9. 10. 2026): sync, „Home“ (ID 87) kao početna, 24 stavke.
 
