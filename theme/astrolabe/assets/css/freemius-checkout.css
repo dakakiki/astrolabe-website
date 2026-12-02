@@ -1,0 +1,25 @@
+/*
+ * AstroLabe colours for the Freemius checkout (docs/spec/07 in the app repo).
+ * Set in Freemius: Plans → Customization → "Custom Checkout CSS file" (HTTPS only).
+ *
+ * The checkout draws its buttons, links and focus rings from the blue palette
+ * (--fs-ds-theme-primary-accent-color = blue-500, hover = blue-600). The blue
+ * scale is replaced shade for shade with AstroLabe's indigo at a similar
+ * lightness, so the contrast stays where Freemius designed it; 500 and 600 are
+ * the app's own --brand and --brand-600.
+ */
+:root {
+    --fs-ds-blue-10: #eef0ff;
+    --fs-ds-blue-100: #d9dcff;
+    --fs-ds-blue-200: #b4baff;
+    --fs-ds-blue-300: #8f96f7;
+    --fs-ds-blue-400: #6f76ec;
+    --fs-ds-blue-500: #5a61e0;
+    --fs-ds-blue-600: #4950c9;
+    --fs-ds-blue-700: #3b41a8;
+    --fs-ds-blue-800: #2d3283;
+    --fs-ds-blue-900: #1f235c;
+
+    --fs-ds-theme-primary-accent-color: #5a61e0;
+    --fs-ds-theme-primary-accent-color-hover: #4950c9;
+}
