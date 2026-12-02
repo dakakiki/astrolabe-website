@@ -1,8 +1,8 @@
 <?php
 /**
  * A legal document — Terms of Service, Data Processing Agreement or Privacy
- * Policy — as the app serves it (inc/legal.php): the version in force or an
- * earlier one (?version=), with its contents and every version.
+ * Policy — as the app serves it (inc/legal.php), with the date of its last
+ * change and its contents.
  *
  * @package AstroLabe
  */
@@ -24,14 +24,13 @@ get_header();
 		<div class="wrap wrap-narrow">
 			<div class="eyebrow"><?php esc_html_e( 'Legal', 'astrolabe' ); ?></div>
 			<h1><?php echo esc_html( $astrolabe_document['title'] ?? $astrolabe_names[ $astrolabe_slug ] ); ?></h1>
-			<?php if ( $astrolabe_document ) : ?>
+			<?php if ( ! empty( $astrolabe_document['updated_on'] ) ) : ?>
 				<p class="legal-version">
 					<?php
 					printf(
-						/* translators: 1: version, 2: date */
-						esc_html__( 'Version %1$s · in force from %2$s', 'astrolabe' ),
-						esc_html( $astrolabe_document['version'] ),
-						esc_html( astrolabe_legal_date( $astrolabe_document['effective_on'] ?? null ) )
+						/* translators: %s: date */
+						esc_html__( 'Last updated %s', 'astrolabe' ),
+						esc_html( astrolabe_legal_date( $astrolabe_document['updated_on'] ) )
 					);
 					?>
 				</p>
@@ -42,33 +41,9 @@ get_header();
 	<div class="wrap wrap-narrow">
 		<?php if ( ! $astrolabe_document ) : ?>
 			<div class="prose">
-				<p>
-					<?php
-					echo esc_html(
-						astrolabe_legal_version()
-							? __( 'This version of the document does not exist.', 'astrolabe' )
-							: __( 'This document cannot be shown right now. Please try again in a few minutes.', 'astrolabe' )
-					);
-					?>
-				</p>
-				<?php if ( astrolabe_legal_version() ) : ?>
-					<p><a href="<?php echo esc_url( astrolabe_legal_url( $astrolabe_slug ) ); ?>"><?php esc_html_e( 'Read the current version', 'astrolabe' ); ?></a></p>
-				<?php endif; ?>
+				<p><?php esc_html_e( 'This document cannot be shown right now. Please try again in a few minutes.', 'astrolabe' ); ?></p>
 			</div>
 		<?php else : ?>
-			<?php if ( empty( $astrolabe_document['current'] ) ) : ?>
-				<p class="legal-notice">
-					<?php esc_html_e( 'This is an earlier version.', 'astrolabe' ); ?>
-					<a href="<?php echo esc_url( astrolabe_legal_url( $astrolabe_slug ) ); ?>"><?php esc_html_e( 'Read the current one', 'astrolabe' ); ?></a>
-				</p>
-			<?php endif; ?>
-			<?php if ( ! empty( $astrolabe_document['draft'] ) ) : ?>
-				<p class="legal-notice legal-draft">
-					<strong><?php esc_html_e( 'Draft under legal review.', 'astrolabe' ); ?></strong>
-					<?php esc_html_e( 'A lawyer is still reviewing this text, and it may change before launch. The parts in [brackets] are filled in then.', 'astrolabe' ); ?>
-				</p>
-			<?php endif; ?>
-
 			<?php if ( ! empty( $astrolabe_document['sections'] ) ) : ?>
 				<nav class="legal-contents" aria-label="<?php esc_attr_e( 'Contents', 'astrolabe' ); ?>">
 					<h2><?php esc_html_e( 'Contents', 'astrolabe' ); ?></h2>
@@ -88,23 +63,6 @@ get_header();
 			</div>
 
 			<footer class="legal-foot">
-				<?php if ( ! empty( $astrolabe_document['versions'] ) ) : ?>
-					<h2><?php esc_html_e( 'Versions', 'astrolabe' ); ?></h2>
-					<ul class="legal-versions">
-						<?php foreach ( $astrolabe_document['versions'] as $astrolabe_version ) : ?>
-							<li>
-								<?php if ( $astrolabe_version['version'] === $astrolabe_document['version'] ) : ?>
-									<strong><?php echo esc_html( astrolabe_legal_date( $astrolabe_version['effective_on'] ?? null ) ?: $astrolabe_version['version'] ); ?></strong>
-								<?php else : ?>
-									<a href="<?php echo esc_url( astrolabe_legal_url( $astrolabe_slug, $astrolabe_version['version'] ) ); ?>"><?php echo esc_html( astrolabe_legal_date( $astrolabe_version['effective_on'] ?? null ) ?: $astrolabe_version['version'] ); ?></a>
-								<?php endif; ?>
-								<?php if ( ! empty( $astrolabe_version['summary'] ) ) : ?>
-									<span>— <?php echo esc_html( $astrolabe_version['summary'] ); ?></span>
-								<?php endif; ?>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
 				<p class="legal-others">
 					<?php foreach ( ASTROLABE_LEGAL_DOCUMENTS as $astrolabe_other ) : ?>
 						<?php if ( $astrolabe_other !== $astrolabe_slug ) : ?>

@@ -3,14 +3,16 @@
  * The Terms of Service, the Data Processing Agreement and the Privacy Policy,
  * at /legal/terms/, /legal/dpa/ and /legal/privacy/ (2 Dec 2026).
  *
- * The text is not kept in WordPress: the app holds every version — people
- * accept exactly those — and serves them from its public API
- * (GET <app>/api/v1/legal/<document>[?version=…]). These pages show what it
- * serves, so the site and the app can never disagree. The app links here, and
- * its own old addresses redirect here.
+ * The text is not kept in WordPress: the app holds it — the registration
+ * records which text was accepted — and serves it from its public API
+ * (GET <app>/api/v1/legal/<document>). These pages show what it serves, with
+ * the date of the last change, so the site and the app can never disagree. A
+ * change is made in the app's repository with a new date; nobody is notified
+ * (user, 2 Dec 2026). The app links here, and its own old addresses redirect
+ * here.
  *
- * A copy is cached for a few minutes, and the last good copy of each version is
- * kept, so the page still opens while the app cannot be reached.
+ * A copy is cached for a few minutes, and the last good copy is kept, so the
+ * page still opens while the app cannot be reached.
  *
  * @package AstroLabe
  */
@@ -44,36 +46,27 @@ function astrolabe_legal_slug(): string {
 	return in_array( $slug, ASTROLABE_LEGAL_DOCUMENTS, true ) ? $slug : '';
 }
 
-/** The version asked for (`?version=2026-10-09`), or '' for the one in force. */
-function astrolabe_legal_version(): string {
-	$version = isset( $_GET['version'] ) ? sanitize_text_field( wp_unslash( $_GET['version'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	return preg_match( '/^[0-9A-Za-z._-]{1,32}$/', $version ) ? $version : '';
-}
-
 /** A document's page on this site. */
-function astrolabe_legal_url( string $slug, string $version = '' ): string {
-	$url = home_url( '/legal/' . $slug . '/' );
-	return '' !== $version ? add_query_arg( 'version', rawurlencode( $version ), $url ) : $url;
+function astrolabe_legal_url( string $slug ): string {
+	return home_url( '/legal/' . $slug . '/' );
 }
 
 /**
- * The document from the app: title, version, effective date, draft, summary,
- * html, sections, versions, current — or null when there is no such version or
+ * The document from the app — title, updated_on, html, sections — or null when
  * the app cannot be reached and no copy was kept.
  *
  * @return array<string, mixed>|null
  */
-function astrolabe_legal_fetch( string $slug, string $version = '' ): ?array {
-	$key      = 'astrolabe_legal_' . md5( $slug . '|' . $version );
+function astrolabe_legal_fetch( string $slug ): ?array {
+	$key      = 'astrolabe_legal_' . $slug;
+	$fallback = 'astrolabe_legal_last_' . $slug;
 	$cached   = get_transient( $key );
-	$fallback = 'astrolabe_legal_last_' . md5( $slug . '|' . $version );
 	if ( is_array( $cached ) ) {
 		return $cached;
 	}
 
-	$url      = astrolabe_app_url( '/api/v1/legal/' . rawurlencode( $slug ) );
 	$response = wp_remote_get(
-		'' !== $version ? add_query_arg( 'version', rawurlencode( $version ), $url ) : $url,
+		astrolabe_app_url( '/api/v1/legal/' . rawurlencode( $slug ) ),
 		array(
 			'timeout' => 6,
 			'headers' => array( 'Accept' => 'application/json' ),
@@ -89,10 +82,6 @@ function astrolabe_legal_fetch( string $slug, string $version = '' ): ?array {
 		return $document;
 	}
 
-	if ( 404 === $status ) {
-		return null;
-	}
-
 	// The app is not answering: the last good copy, if there is one.
 	$last = get_option( $fallback );
 	return is_array( $last ) ? $last : null;
@@ -103,7 +92,7 @@ function astrolabe_legal_current(): ?array {
 	static $document = false;
 	if ( false === $document ) {
 		$slug     = astrolabe_legal_slug();
-		$document = '' !== $slug ? astrolabe_legal_fetch( $slug, astrolabe_legal_version() ) : null;
+		$document = '' !== $slug ? astrolabe_legal_fetch( $slug ) : null;
 	}
 	return $document;
 }
@@ -136,7 +125,7 @@ add_filter(
 			return $template;
 		}
 		if ( null === astrolabe_legal_current() ) {
-			status_header( astrolabe_legal_version() ? 404 : 503 );
+			status_header( 503 );
 			nocache_headers();
 		} else {
 			status_header( 200 );
@@ -160,18 +149,6 @@ add_filter(
 	static function ( string $title ): string {
 		$document = astrolabe_legal_current();
 		return $document ? $document['title'] . ' – ' . get_bloginfo( 'name' ) : $title;
-	}
-);
-
-// A draft or an earlier version is not for search engines.
-add_filter(
-	'wp_robots',
-	static function ( array $robots ): array {
-		$document = astrolabe_legal_current();
-		if ( $document && ( ! empty( $document['draft'] ) || empty( $document['current'] ) ) ) {
-			$robots['noindex'] = true;
-		}
-		return $robots;
 	}
 );
 

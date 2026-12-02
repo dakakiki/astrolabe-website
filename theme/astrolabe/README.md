@@ -57,9 +57,9 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 
 ## Pravne strane (2. 12. 2026)
 
-- **`/legal/terms/`, `/legal/dpa/`, `/legal/privacy/`** (`inc/legal.php` + šablon `legal.php`) prikazuju Terms of Service, Data Processing Agreement i Privacy Policy **iz API-ja aplikacije** (`<adresa aplikacije>/api/v1/legal/{dokument}[?version=…]`). Tekst se ne čuva u WordPress-u i ne menja se ovde: izvor i sve verzije su u repou aplikacije (`resources/legal/`), jer aplikacija beleži koju je verziju astrolog prihvatio.
-- Strana pokazuje verziju i datum, oznaku nacrta, sadržaj, tekst, sve verzije (`?version=` za raniju) i linkove na druga dva dokumenta. Nacrt i ranija verzija imaju `noindex`.
-- Keš: 10 minuta (transient); poslednja dobra kopija svake verzije ostaje u opciji, pa strana radi i kada aplikacija ne odgovara. Nepostojeća verzija je 404, a dokument koji nikad nije stigao 503.
+- **`/legal/terms/`, `/legal/dpa/`, `/legal/privacy/`** (`inc/legal.php` + šablon `legal.php`) prikazuju Terms of Service, Data Processing Agreement i Privacy Policy **iz API-ja aplikacije** (`<adresa aplikacije>/api/v1/legal/{dokument}`). Tekst se ne čuva u WordPress-u i ne menja se ovde: izvor je u repou aplikacije (`resources/legal/`), jer aplikacija beleži koji je tekst astrolog prihvatio pri registraciji.
+- Strana pokazuje naslov, „Last updated …“ (datum poslednje izmene), sadržaj, tekst i linkove na druga dva dokumenta. Verzija nema: izmena se pravi u repou aplikacije (`resources/legal/<dokument>.md`) sa novim datumom, bez obaveštenja korisnicima (odluka 2. 12. 2026).
+- Keš: 10 minuta (transient); poslednja dobra kopija ostaje u opciji, pa strana radi i kada aplikacija ne odgovara. Dokument koji nikad nije stigao daje 503.
 - Aplikacija sve svoje linkove na ove dokumente vodi ovde (`SITE_URL`), a njena stara adresa `/legal/{dokument}` preusmerava ovde. Freemius prodavnica ima isti link na Terms.
 - Footer → „Legal“ (bez menija *Footer — legal*) vodi na ove strane.
 - Privacy Policy pokriva i sajt: bez kolačića i analitike, fontovi sa Bunny Fonts, server logovi. Zato sajt ne učitava ništa drugo sa tuđih adresa — WordPress emoji skripta (s.w.org) je isključena u `inc/setup.php`. Ako se doda analitika ili nešto spoljno, mora nova verzija Privacy Policy u aplikaciji.
