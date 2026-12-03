@@ -1359,6 +1359,17 @@ p {
     text-wrap: balance;
 }
 
+/* What happens after paying on the site: the next step, so a shade stronger than the fine print. */
+.pricing-buy-note {
+    margin-top: 22px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+}
+
+.pricing-buy-note + .pricing-note {
+    margin-top: 8px;
+}
+
 /* ---------------- Free trial ---------------- */
 .trial {
     display: grid;

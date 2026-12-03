@@ -847,6 +847,26 @@
                     "append": ""
                 },
                 {
+                    "key": "field_astro_pricing_buy_note",
+                    "label": "Line under the Buy buttons",
+                    "name": "buy_note",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "Shown only when a plan has a Freemius plan ID (a Buy button).",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "After a successful purchase, create your AstroLabe account with the same email address — your plan will be waiting for it.",
+                    "rows": 2,
+                    "new_lines": "",
+                    "default_value": "",
+                    "maxlength": ""
+                },
+                {
                     "key": "field_astro_pricing_note",
                     "label": "Note under the plans",
                     "name": "note",
@@ -1260,5 +1280,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796208993
+    "modified": 1796296189
 }

@@ -64,6 +64,7 @@ function astrolabe_defaults(): array {
 				'banner_title' => '14-day free trial — no card',
 				'banner_text'  => 'Work with up to 5 clients and see whether AstroLabe fits the way you work.',
 				'banner_cta'   => 'Start your free trial',
+				'buy_note'     => 'After a successful purchase, create your AstroLabe account with the same email address — your plan will be waiting for it.',
 				'note'         => 'Prices in euros + VAT where applicable. Monthly or yearly — a year costs the same as ten months. Plans renew automatically; cancel any time and your plan runs to the end of the paid period.',
 			),
 			'trial'    => array(

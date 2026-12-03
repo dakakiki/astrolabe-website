@@ -33,6 +33,7 @@ $tagged = (bool) array_filter( array_column( $plans, 'tag' ) );
 			</div>
 			<a class="btn btn-primary" href="<?php echo esc_url( astrolabe_signup_url() ); ?>"><?php echo esc_html( $s['banner_cta'] ); ?></a>
 		</div>
+		<?php $can_buy = false; ?>
 		<?php if ( $plans ) : ?>
 			<div class="plans" style="--plans: <?php echo (int) min( count( $plans ), 3 ); ?>">
 				<?php foreach ( $plans as $plan ) : ?>
@@ -50,6 +51,7 @@ $tagged = (bool) array_filter( array_column( $plans, 'tag' ) );
 						<?php endif; ?>
 						<?php $checkout = astrolabe_checkout_url( (int) ( $plan['freemius_plan_id'] ?? 0 ) ); ?>
 						<?php if ( $checkout ) : ?>
+							<?php $can_buy = true; ?>
 							<div class="plan-foot">
 								<a class="btn" href="<?php echo esc_url( $checkout ); ?>" rel="nofollow">
 									<?php echo astrolabe_icon( 'payment' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -63,6 +65,9 @@ $tagged = (bool) array_filter( array_column( $plans, 'tag' ) );
 					</div>
 				<?php endforeach; ?>
 			</div>
+		<?php endif; ?>
+		<?php if ( $can_buy && $s['buy_note'] ) : ?>
+			<p class="pricing-note pricing-buy-note"><?php echo esc_html( $s['buy_note'] ); ?></p>
 		<?php endif; ?>
 		<?php if ( $s['note'] ) : ?>
 			<p class="pricing-note"><?php echo esc_html( $s['note'] ); ?></p>
