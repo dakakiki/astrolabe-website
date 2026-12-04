@@ -28,3 +28,6 @@ Documentation is in Serbian, the site itself in English.
 ## Production
 
 Hetzner Webhosting (WordPress), separate from the app server. The live site is an **All-in-One WP Migration** export of the local WordPress: database, theme, plugins and uploads in one file. After an import: Settings → Permalinks → Save, ACF → Field Groups with nothing on *Sync available*, a new admin password (the import brings the local one), and “Discourage search engines” stays on until launch.
+
+- An import adds and overwrites files but never deletes them: a file removed locally (for example from the theme) has to be deleted on the live site by hand.
+- Do not trash an ACF field group on either site to clean up a duplicate: ACF then deletes the group's `acf-json/<key>.json` too, since duplicates share the key. Remove duplicates locally with Local JSON switched off (`acf_update_setting( 'json', false )`), then export again.
