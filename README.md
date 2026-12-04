@@ -8,21 +8,23 @@ The public site of [AstroLabe](https://astrolabepractice.com), practice manageme
 | `prototype/` | The approved static prototype (`index.html`) and the logo proposal (`brand.html`). |
 | `prototype/tools/logos.mjs` | Builds every logo file from geometry and copies the chosen ones into the theme. |
 | `prototype/tools/wordmark/` | The “AstroLabe” wordmark in outlines (Newsreader Medium, SIL OFL). |
+| `tools/sync-theme.ps1` | Mirrors the theme between the local WordPress and `theme/astrolabe/`. |
 
 Documentation is in Serbian, the site itself in English.
 
 ## Local setup (Windows / WAMP)
 
 - WordPress: `C:\wamp64\www\astrolabe.online.website__10.2026`, http://dev.lcl.astrolabe.website
-- `wp-content\themes\astrolabe` is a **junction** to `theme\astrolabe` in this repository, so ACF writes field changes (`acf-json/`) straight into the repo:
+- `wp-content\themes\astrolabe` is a **real folder** with the same files as `theme\astrolabe` in this repository (since 4 Dec 2026; it was a junction before, which All-in-One WP Migration skips). The WordPress copy is the one the site runs and the one ACF writes `acf-json/` into; the repository keeps it under version control:
 
   ```powershell
-  New-Item -ItemType Junction -Path "C:\wamp64\www\astrolabe.online.website__10.2026\wp-content\themes\astrolabe" -Target "<repo>\theme\astrolabe"
+  .\tools\sync-theme.ps1 -From wp     # after editing in WordPress or ACF: WordPress -> repo, then review git diff and commit
+  .\tools\sync-theme.ps1 -From repo   # after git pull or editing here: repo -> WordPress
   ```
 
-- Do **not** delete the theme from WordPress admin (Appearance → Themes → Delete): it would delete the files in the repository through the junction.
-- Logos: `node prototype/tools/logos.mjs`.
+  The script mirrors (`robocopy /MIR`): files missing on the source side are deleted on the other side. Sync from the side that has the latest change.
+- Logos: `node prototype/tools/logos.mjs` (writes into `theme/astrolabe`, then `sync-theme.ps1 -From repo`).
 
 ## Production
 
-Hetzner Webhosting (WordPress), separate from the app server. The theme folder is copied to `wp-content/themes/astrolabe`; then ACF → *Sync available* for anything new in `acf-json/`.
+Hetzner Webhosting (WordPress), separate from the app server. The live site is an **All-in-One WP Migration** export of the local WordPress: database, theme, plugins and uploads in one file. After an import: Settings → Permalinks → Save, ACF → Field Groups with nothing on *Sync available*, a new admin password (the import brings the local one), and “Discourage search engines” stays on until launch.

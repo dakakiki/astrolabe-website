@@ -4,7 +4,7 @@ Tema prezentacionog sajta `astrolabepractice.com`, napravljena iz odobrenog prot
 
 Klasična PHP tema, bez build koraka. Zahtevi: WordPress 6.5+ (provereno na 7.1.3), PHP 8.1+, **Advanced Custom Fields (free) 6.1+** (provereno na 6.8.10).
 
-Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni WordPress (`C:\wamp64\www\astrolabe.online.website__10.2026`, http://dev.lcl.astrolabe.website) ima `wp-content\themes\astrolabe` kao junction na ovaj folder — zato ACF izmene polja upisuje pravo u repo. Temu **ne briši** iz WordPress admina (obrisala bi fajlove u repou). `Update URI: false` u `style.css` sprečava WordPress da je „ažurira“ temom istog imena sa wordpress.org.
+Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni WordPress (`C:\wamp64\www\astrolabe.online.website__10.2026`, http://dev.lcl.astrolabe.website) ima `wp-content\themes\astrolabe` kao **pravu fasciklu** sa istim fajlovima (od 4. 12. 2026; ranije junction, koji All-in-One WP Migration preskače). Sajt radi iz te kopije i ACF u nju upisuje `acf-json/`; u repo se prenosi skriptom `tools/sync-theme.ps1 -From wp` (obrnuto `-From repo`), vidi `README.md` u korenu repoa. `Update URI: false` u `style.css` sprečava WordPress da je „ažurira“ temom istog imena sa wordpress.org.
 
 ## ACF: sve je u `acf-json/`
 
@@ -14,7 +14,7 @@ Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni
 | `group_astro_feature.json`, `group_astro_trust.json`, `group_astro_plan.json` | Polja stavki: ikonica i tekst; za paket oznaka, cena, period, godišnja cena, istaknut, Freemius plan ID |
 | `post_type_astro_feature.json`, `_trust`, `_plan`, `_faq` | **ACF tipovi sadržaja** Features, Privacy points, Plans, Questions (u meniju *Site content*) |
 
-- Sve se vidi u **ACF → Field Groups** i **ACF → Post Types** i tamo se menja; ACF izmene upisuje nazad u `acf-json/` (`inc/acf.php` postavlja putanje).
+- Sve se vidi u **ACF → Field Groups** i **ACF → Post Types** i tamo se menja; ACF izmene upisuje nazad u `acf-json/` teme u WordPress-u (`inc/acf.php` postavlja putanje), pa `tools/sync-theme.ps1 -From wp` i commit.
 - Na drugoj instalaciji (npr. Hetzner): ACF pokaže *Sync available* — klik na Sync i polja/tipovi su u bazi.
 - Placeholder-i polja na početnoj su podrazumevani tekstovi iz `inc/defaults.php` (dodaju se pri prikazu forme).
 
