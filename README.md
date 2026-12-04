@@ -4,7 +4,7 @@ The public site of [AstroLabe](https://astrolabepractice.com), practice manageme
 
 | Folder | What it is |
 |---|---|
-| `theme/astrolabe/` | The WordPress theme (classic PHP, no build step, ACF free with Local JSON). See its `README.md`. |
+| `theme/astrolabe/` | The WordPress theme (classic PHP, no build step, ACF free with Local JSON). Its notes are in `theme/README.md`, outside the theme folder: everything in the theme folder is served by the site. |
 | `prototype/` | The approved static prototype (`index.html`) and the logo proposal (`brand.html`). |
 | `prototype/tools/logos.mjs` | Builds every logo file from geometry and copies the chosen ones into the theme. |
 | `prototype/tools/wordmark/` | The “AstroLabe” wordmark in outlines (Newsreader Medium, SIL OFL). |

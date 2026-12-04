@@ -2,6 +2,8 @@
 
 Tema prezentacionog sajta `astrolabepractice.com`, napravljena iz odobrenog prototipa (`prototype/` u ovom repou). Logo A (Rete), tokeni boja i fontovi isti kao u aplikaciji, noćna i dnevna tema.
 
+Ovaj README je u `theme/`, a ne u `theme/astrolabe/`: sve u fascikli teme ide na sajt i može se otvoriti sa adrese, a na sajtu nema srpskog (od 4. 12. 2026). Putanje ispod su u odnosu na `theme/astrolabe/`.
+
 Klasična PHP tema, bez build koraka. Zahtevi: WordPress 6.5+ (provereno na 7.1.3), PHP 8.1+, **Advanced Custom Fields (free) 6.1+** (provereno na 6.8.10).
 
 Repo: https://github.com/dakakiki/astrolabe-website (`theme/astrolabe`). Lokalni WordPress (`C:\wamp64\www\astrolabe.online.website__10.2026`, http://dev.lcl.astrolabe.website) ima `wp-content\themes\astrolabe` kao **pravu fasciklu** sa istim fajlovima (od 4. 12. 2026; ranije junction, koji All-in-One WP Migration preskače). Sajt radi iz te kopije i ACF u nju upisuje `acf-json/`; u repo se prenosi skriptom `tools/sync-theme.ps1 -From wp` (obrnuto `-From repo`), vidi `README.md` u korenu repoa. `Update URI: false` u `style.css` sprečava WordPress da je „ažurira“ temom istog imena sa wordpress.org.
@@ -60,6 +62,7 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 - **`/legal/terms/`, `/legal/dpa/`, `/legal/privacy/`** (`inc/legal.php` + šablon `legal.php`) prikazuju Terms of Service, Data Processing Agreement i Privacy Policy **iz API-ja aplikacije** (`<adresa aplikacije>/api/v1/legal/{dokument}`). Tekst se ne čuva u WordPress-u i ne menja se ovde: izvor je u repou aplikacije (`resources/legal/`), jer aplikacija beleži koji je tekst astrolog prihvatio pri registraciji.
 - Strana pokazuje naslov, „Last updated …“ (datum poslednje izmene), sadržaj, tekst i linkove na druga dva dokumenta. Verzija nema: izmena se pravi u repou aplikacije (`resources/legal/<dokument>.md`) sa novim datumom, bez obaveštenja korisnicima (odluka 2. 12. 2026).
 - Keš: 10 minuta (transient); poslednja dobra kopija ostaje u opciji, pa strana radi i kada aplikacija ne odgovara. Dokument koji nikad nije stigao daje 503.
+- Kanonsko preusmerenje je naše (`redirect_canonical` u `inc/legal.php`): `www` → apex i `/legal/terms` → `/legal/terms/` (301, upit ostaje); WordPress-ovo pogađanje adrese je isključeno, jer za ove strane nema posta.
 - Aplikacija sve svoje linkove na ove dokumente vodi ovde (`SITE_URL`), a njena stara adresa `/legal/{dokument}` preusmerava ovde. Freemius prodavnica ima isti link na Terms.
 - Footer → „Legal“ (bez menija *Footer — legal*) vodi na ove strane.
 - Privacy Policy pokriva i sajt: bez kolačića i analitike, fontovi sa Bunny Fonts, server logovi. Zato sajt ne učitava ništa drugo sa tuđih adresa — WordPress emoji skripta (s.w.org) je isključena u `inc/setup.php`. Ako se doda analitika ili nešto spoljno, mora nova verzija Privacy Policy u aplikaciji.

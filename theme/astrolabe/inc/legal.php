@@ -134,14 +134,34 @@ add_filter(
 	}
 );
 
-// WordPress has no post here: no "not found" and no canonical redirect.
+// WordPress has no post here: no "not found", and the canonical redirect is our
+// own — only to this site's address of the document (www → apex, `/legal/terms`
+// → `/legal/terms/`), never a guess by WordPress.
 add_filter(
 	'pre_handle_404',
 	static fn( $handled ) => '' !== astrolabe_legal_slug() ? true : $handled
 );
 add_filter(
 	'redirect_canonical',
-	static fn( $redirect ) => '' !== astrolabe_legal_slug() ? false : $redirect
+	static function ( $redirect, $requested ) {
+		$slug = astrolabe_legal_slug();
+		if ( '' === $slug ) {
+			return $redirect;
+		}
+		$want = wp_parse_url( astrolabe_legal_url( $slug ) );
+		$have = wp_parse_url( (string) $requested );
+		if ( ! is_array( $want ) || ! is_array( $have ) ) {
+			return false;
+		}
+		$same = strtolower( $have['host'] ?? '' ) === strtolower( $want['host'] ?? '' )
+			&& ( $have['path'] ?? '' ) === ( $want['path'] ?? '' );
+		if ( $same ) {
+			return false;
+		}
+		return astrolabe_legal_url( $slug ) . ( isset( $have['query'] ) ? '?' . $have['query'] : '' );
+	},
+	10,
+	2
 );
 
 add_filter(
