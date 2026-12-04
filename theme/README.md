@@ -67,6 +67,16 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 - Footer → „Legal“ (bez menija *Footer — legal*) vodi na ove strane.
 - Privacy Policy pokriva i sajt: bez kolačića i analitike, fontovi sa Bunny Fonts, server logovi. Zato sajt ne učitava ništa drugo sa tuđih adresa — WordPress emoji skripta (s.w.org) je isključena u `inc/setup.php`. Ako se doda analitika ili nešto spoljno, mora nova verzija Privacy Policy u aplikaciji.
 
+## SEO: Yoast SEO (4. 12. 2026)
+
+- Meta podatke unosi **Yoast SEO** (besplatan): naslovi i opisi, slika za deljenje, organizacija, sitemap. Tema ne piše svoje meta tagove (ranije ručno upisan opis u `inc/setup.php` je uklonjen, uz OK korisnika).
+- Na produkciji je Yoast podešen u wp-adminu (korisnik, 4. 12. 2026: „na produkciji“). Sledeći pun AIOWM uvoz sa lokala bi ta podešavanja zamenio lokalnim, zato se pre uvoza sve isto podesi lokalno, ili se tema prenosi zipom.
+- `inc/seo.php` (samo Yoast filteri, bez Yoast-a ništa ne radi):
+  - pravne strane su rute teme bez posta, pa ih Yoast vidi kao „fallback“ (naslov samo ime sajta, bez kanonskog linka). Tema im daje naslov `<dokument> %%sep%% %%sitename%%`, opis iz prvog pasusa dokumenta, kanonski link i `og:url`, WebPage u schema grafu (sa `dateModified`) i mesto u `page-sitemap.xml`;
+  - bez Yoast-ovog komentara „optimized with Yoast SEO vX“ i bez SearchAction-a u schemi (sajt nema pretragu).
+- Pravne strane se indeksiraju i idu u sitemap (korisnik, 4. 12. 2026). Kanonski link Yoast ispisuje tek kada sajt nije `noindex` („Discourage search engines“ isključeno pri puštanju).
+- Slika za deljenje: `prototype/social/` (izvor i PNG); organizacija: „AstroLabe Practice“ sa znakom `assets/logo/astrolabe-icon-512.png`; društvenih profila još nema.
+
 ## Analitika (bez banera za kolačiće)
 
 Preporuka: **Koko Analytics** u režimu **bez kolačića** — podaci ostaju u bazi sajta. Alternativa: Plausible (plaćen, EU). Ako se ikad doda analitika sa kolačićima, promeni napomenu „No tracking“ u Customizer-u i dopuni Privacy Policy (tačka 4, u repou aplikacije).
@@ -88,7 +98,8 @@ inc/template-tags.php  pomoćne funkcije za šablone
 inc/setup.php          podrške teme, stilovi i skripte, ikonice, Customizer, meniji
 inc/content.php        meni „Site content“ i kopiranje podrazumevanih stavki
 inc/acf.php            putanje za acf-json, placeholder-i
-inc/legal.php          /legal/terms|dpa|privacy/ iz API-ja aplikacije (rewrite, keš, naslov, noindex)
+inc/legal.php          /legal/terms|dpa|privacy/ iz API-ja aplikacije (rewrite, keš, naslov, kanonsko preusmerenje)
+inc/seo.php            Yoast SEO: pravne strane (naslov, opis, kanonski link, schema, sitemap), bez debug komentara
 front-page.php         početna: template-parts/front/*.php redom
 legal.php              šablon pravne strane
 page.php, index.php, 404.php

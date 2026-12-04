@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Default social image (Open Graph / X) for astrolabepractice.com: 1200 x 630.
+  Rendered to og-default.png with headless Chrome (see README.md in this folder).
+  Uploaded to the site's media library and chosen in Yoast SEO → Settings → Site basics.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AstroLabe Practice — social image</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter-tight:400,500|newsreader:400,400i&display=swap">
+<style>
+  :root {
+    --canvas: #090d1b;
+    --ink: #e8ecf8;
+    --ink-2: #b4bfd8;
+    --ink-3: #8590ac;
+    --brand: #5a61e0;
+    --brand-300: #9aa2ff;
+    --brass: #e5b25c;
+    --sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--canvas); }
+  body {
+    position: relative;
+    font-family: var(--sans);
+    color: var(--ink-2);
+    background:
+      radial-gradient(620px 520px at 980px 300px, rgba(90, 97, 224, 0.30), transparent 70%),
+      radial-gradient(420px 320px at 120px 640px, rgba(229, 178, 92, 0.07), transparent 70%),
+      var(--canvas);
+  }
+  .stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(1.3px 1.3px at 24px 38px, rgba(214, 224, 255, 0.75), transparent),
+      radial-gradient(1px 1px at 148px 96px, rgba(214, 224, 255, 0.5), transparent),
+      radial-gradient(1.6px 1.6px at 212px 26px, rgba(229, 178, 92, 0.5), transparent),
+      radial-gradient(1px 1px at 88px 168px, rgba(214, 224, 255, 0.45), transparent),
+      radial-gradient(1.2px 1.2px at 258px 148px, rgba(214, 224, 255, 0.6), transparent);
+    background-size: 300px 200px;
+  }
+  .mark {
+    position: absolute;
+    right: 70px;
+    top: 95px;
+    width: 440px;
+    height: 440px;
+    filter: drop-shadow(0 0 60px rgba(90, 97, 224, 0.35));
+  }
+  .content {
+    position: absolute;
+    left: 80px;
+    top: 72px;
+    width: 640px;
+  }
+  .lockup { height: 52px; display: block; }
+  .eyebrow {
+    margin-top: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .eyebrow::before { content: ''; width: 34px; height: 1.5px; background: var(--brass); }
+  h1 {
+    margin-top: 20px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 86px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--brand-300); }
+  .lede {
+    margin-top: 26px;
+    font-size: 25px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .url {
+    position: absolute;
+    left: 80px;
+    bottom: 52px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <img class="mark" src="../../theme/astrolabe/assets/logo/astrolabe-a-night.svg" alt="">
+  <div class="content">
+    <img class="lockup" src="../../theme/astrolabe/assets/logo/astrolabe-lockup-night.svg" alt="AstroLabe">
+    <div class="eyebrow">For professional astrologers</div>
+    <h1>Open a client.<br><em>See everything.</em></h1>
+    <p class="lede">Clients, charts, consultations and payments<br>in one workspace.</p>
+  </div>
+  <div class="url">astrolabepractice.com</div>
+</body>
+</html>

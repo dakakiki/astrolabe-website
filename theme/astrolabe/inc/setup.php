@@ -82,22 +82,6 @@ add_action(
 	}
 );
 
-// A plain meta description when no SEO plugin writes one.
-add_action(
-	'wp_head',
-	static function (): void {
-		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
-			return;
-		}
-		$description = is_front_page()
-			? 'Clients, birth data, natal charts, transits, consultations, notes, appointments and payments in one workspace built for professional astrologers.'
-			: get_bloginfo( 'description' );
-		if ( $description ) {
-			printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
-		}
-	}
-);
-
 /* ---------------- Customizer ---------------- */
 
 add_action(
