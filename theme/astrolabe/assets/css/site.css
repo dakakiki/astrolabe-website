@@ -711,12 +711,36 @@ p {
     white-space: nowrap;
 }
 
+/* Where the tabs do not fit (a phone), they scroll sideways: swipe them like the app's tab bar. */
 .mock-tabs {
     display: flex;
     gap: 2px;
     padding: 0 12px;
     border-bottom: 1px solid var(--line-soft);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.mock-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* A soft edge on the side where more tabs wait (site.js sets the classes). */
+.mock-tabs.more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+
+.mock-tabs.more-left {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px);
+    mask-image: linear-gradient(to right, transparent, #000 40px);
+}
+
+.mock-tabs.more-left.more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 
 .mock-tabs span {

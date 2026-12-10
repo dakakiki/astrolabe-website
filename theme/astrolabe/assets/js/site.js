@@ -62,6 +62,19 @@
 
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
+    /* ---------- The hero mock's tabs: a soft edge where more tabs can be swiped in ---------- */
+    document.querySelectorAll('.mock-tabs').forEach((tabs) => {
+        const edges = () => {
+            const room = tabs.scrollWidth - tabs.clientWidth;
+            tabs.classList.toggle('more-left', tabs.scrollLeft > 2);
+            tabs.classList.toggle('more-right', tabs.scrollLeft < room - 2);
+        };
+        tabs.addEventListener('scroll', edges, { passive: true });
+        window.addEventListener('resize', edges);
+        if (document.fonts) document.fonts.ready.then(edges);
+        edges();
+    });
+
     /* ---------- SVG helpers ---------- */
     const NS = 'http://www.w3.org/2000/svg';
     function el(name, attrs, parent, text) {
