@@ -10,6 +10,8 @@ desktop.ini
 *.woff2
 *.ttf
 *.otf
+# ...but the theme serves its own fonts (Google Fonts, OFL)
+!theme/astrolabe/assets/fonts/*.woff2
 prototype/tools/wordmark/positions.json
 prototype/tools/wordmark/out.json
 
