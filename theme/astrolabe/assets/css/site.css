@@ -442,14 +442,6 @@ p {
     margin-bottom: 18px;
 }
 
-.eyebrow::before {
-    content: '';
-    width: 22px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
-}
-
 .section-head {
     max-width: 720px;
     margin-bottom: 56px;
@@ -459,14 +451,6 @@ p {
     margin-left: auto;
     margin-right: auto;
     text-align: center;
-}
-
-.section-head.center .eyebrow::after {
-    content: '';
-    width: 22px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
 }
 
 .section-head h2 {
@@ -2104,14 +2088,6 @@ p {
     filter: drop-shadow(0 0 22px rgba(90, 97, 224, 0.35));
 }
 
-.not-found .eyebrow::after {
-    content: '';
-    width: 22px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
-}
-
 .not-found h1 {
     font-size: clamp(40px, 6vw, 68px);
     line-height: 1.04;
@@ -2125,4 +2101,220 @@ p {
 
 .not-found .hero-cta {
     justify-content: center;
+}
+
+/* ============================================================
+   Motion (GSAP, front page — assets/js/motion.js)
+   The page is complete without these: they only add the extra
+   elements the animations create and the states they start from.
+   ============================================================ */
+
+/* Elements start their entrance a little off their place (tools, timeline cards): never past the screen's edge.
+   clip, not hidden, so the main column does not become a scroll container. */
+#content {
+    overflow-x: clip;
+}
+
+/* Until the hero's entrance starts (the head script adds .js-motion and removes it after 4 s at the latest). */
+.js-motion .hero .copy > *,
+.js-motion .hero .mock,
+.js-motion .hero .wheel-art,
+.js-motion .site-header .lockup,
+.js-motion .site-header .site-nav a,
+.js-motion .site-header .header-actions > * {
+    visibility: hidden;
+}
+
+/* Twinkling stars behind the whole page (night only), fixed to the window like the starfield under them. */
+.sky-fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sky-fx circle {
+    fill: #dfe6ff;
+}
+
+:root[data-theme='day'] .sky-fx {
+    display: none;
+}
+
+/* The tab underline in the hero mock. */
+.mock-tabs.has-ink {
+    position: relative;
+}
+
+.mock-tabs.has-ink span.on {
+    border-bottom-color: transparent;
+}
+
+.tab-ink {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    padding: 0;
+    background: var(--brand);
+    border-radius: 2px;
+}
+
+/* Section dividers draw outwards from their star. */
+.divider::before {
+    transform: scaleX(var(--divide, 1));
+    transform-origin: right center;
+}
+
+.divider::after {
+    transform: scaleX(var(--divide, 1));
+    transform-origin: left center;
+}
+
+/* Chart wheels: the cusps on the angles only show while house systems change. */
+.wheel .cusp.on-angle {
+    opacity: 0;
+}
+
+.wheel .hit {
+    fill: transparent;
+}
+
+.wheel .w-moon-span {
+    fill: none;
+    stroke: var(--water);
+    stroke-width: 14;
+    stroke-linecap: round;
+}
+
+.mock-wheel {
+    position: relative;
+}
+
+.chart-tip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.spot-visual .caption.is-wide > span:last-child {
+    display: none;
+}
+
+.chart-chip {
+    position: absolute;
+    z-index: 4;
+    max-width: 280px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    font-size: 12.5px;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+.chart-chip b {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.chart-chip span {
+    display: block;
+    color: var(--ink-3);
+}
+
+.chart-chip.is-place {
+    left: 18px;
+    top: 18px;
+}
+
+.chart-chip.is-polar {
+    right: 18px;
+    bottom: 52px;
+    text-align: right;
+}
+
+/* A soft light that follows the pointer over the feature table. */
+.features {
+    position: relative;
+}
+
+.features::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--spot-o, 0);
+    background: radial-gradient(420px circle at calc(var(--spot-x, -1000) * 1px) calc(var(--spot-y, -1000) * 1px), rgba(154, 162, 255, 0.1), transparent 60%);
+}
+
+:root[data-theme='day'] .features::after {
+    background: radial-gradient(420px circle at calc(var(--spot-x, -1000) * 1px) calc(var(--spot-y, -1000) * 1px), rgba(59, 70, 168, 0.07), transparent 60%);
+}
+
+/* The client's story: the line is drawn while reading; "Today" pulses. */
+.timeline::before {
+    transform: scaleY(var(--tl, 1));
+    transform-origin: top center;
+}
+
+.timeline .dot {
+    position: relative;
+}
+
+.dot-pulse {
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--brand-300);
+    pointer-events: none;
+}
+
+/* A light passes once over the highlighted plan. */
+.plan.featured {
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-shine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent, rgba(229, 178, 92, 0.16), transparent);
+}
+
+/* "Why AstroLabe": the tools around the mark glow softly (motion.js lets the glow breathe). */
+:root {
+    --tool-glow-rgb: 154, 162, 255;
+}
+
+:root[data-theme='day'] {
+    --tool-glow-rgb: 59, 70, 168;
+}
+
+.scatter .tool {
+    box-shadow:
+        var(--shadow),
+        0 0 22px rgba(var(--tool-glow-rgb), var(--tool-glow, 0.18));
 }

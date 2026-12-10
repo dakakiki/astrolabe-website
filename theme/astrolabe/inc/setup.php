@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 const ASTROLABE_VERSION = '0.1.0';
 
-const ASTROLABE_FONTS = 'https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|inter-tight:400,500,600|newsreader:400,400i,500,500i&display=swap';
+// GSAP (https://gsap.com, "no charge" standard license), served from assets/vendor/gsap.
+const ASTROLABE_GSAP = '3.15.1';
 
 add_action(
 	'after_setup_theme',
@@ -21,7 +22,7 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_post_type_support( 'page', 'excerpt' );
 		add_theme_support( 'editor-styles' );
-		add_editor_style( array( ASTROLABE_FONTS, 'assets/css/editor.css' ) );
+		add_editor_style( array( 'assets/fonts/fonts.css', 'assets/css/editor.css' ) );
 
 		register_nav_menus(
 			array(
@@ -41,32 +42,57 @@ add_action(
 		$path = get_template_directory();
 		$ver  = static fn( string $file ): string => ASTROLABE_VERSION . '.' . (string) filemtime( $path . $file );
 
-		wp_enqueue_style( 'astrolabe-fonts', ASTROLABE_FONTS, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		$defer = array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		);
+
+		// Fonts are served with the theme (assets/fonts), so the site asks no other host for anything.
+		wp_enqueue_style( 'astrolabe-fonts', $uri . '/assets/fonts/fonts.css', array(), $ver( '/assets/fonts/fonts.css' ) );
 		wp_enqueue_style( 'astrolabe', $uri . '/assets/css/site.css', array( 'astrolabe-fonts' ), $ver( '/assets/css/site.css' ) );
-		wp_enqueue_script( 'astrolabe', $uri . '/assets/js/site.js', array(), $ver( '/assets/js/site.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script( 'astrolabe', $uri . '/assets/js/site.js', array(), $ver( '/assets/js/site.js' ), $defer );
+
+		// Motion only where it is used: the front page.
+		if ( is_front_page() ) {
+			$gsap = $uri . '/assets/vendor/gsap/';
+			wp_enqueue_script( 'gsap', $gsap . 'gsap.min.js', array(), ASTROLABE_GSAP, $defer );
+			wp_enqueue_script( 'gsap-scrolltrigger', $gsap . 'ScrollTrigger.min.js', array( 'gsap' ), ASTROLABE_GSAP, $defer );
+			wp_enqueue_script( 'gsap-drawsvg', $gsap . 'DrawSVGPlugin.min.js', array( 'gsap' ), ASTROLABE_GSAP, $defer );
+			wp_enqueue_script( 'gsap-splittext', $gsap . 'SplitText.min.js', array( 'gsap' ), ASTROLABE_GSAP, $defer );
+			wp_enqueue_script( 'astrolabe-motion', $uri . '/assets/js/motion.js', array( 'astrolabe', 'gsap', 'gsap-scrolltrigger', 'gsap-drawsvg', 'gsap-splittext' ), $ver( '/assets/js/motion.js' ), $defer );
+		}
 	}
 );
 
-add_filter(
-	'wp_resource_hints',
-	static function ( array $urls, string $relation ): array {
-		if ( 'preconnect' === $relation ) {
-			$urls[] = array( 'href' => 'https://fonts.bunny.net', 'crossorigin' );
-		}
-		return $urls;
-	},
-	10,
-	2
-);
-
 // The visitor's night/day choice, applied before first paint (same key as the prototype).
+// On the front page, .js-motion keeps the hero hidden until motion.js starts its entrance —
+// never with reduced motion, and never for longer than 4 s if the script does not run.
 add_action(
 	'wp_head',
 	static function (): void {
-		wp_print_inline_script_tag( "try{if(localStorage.getItem('astrolabe.site.theme')==='day'){document.documentElement.dataset.theme='day';}}catch(e){}" );
+		$script = "try{if(localStorage.getItem('astrolabe.site.theme')==='day'){document.documentElement.dataset.theme='day';}}catch(e){}";
+		if ( is_front_page() ) {
+			$script .= "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('js-motion');setTimeout(function(){if(!window.astrolabeMotion){d.classList.remove('js-motion');}},4000);}}catch(e){}";
+		}
+		wp_print_inline_script_tag( $script );
 		echo '<meta name="theme-color" content="#090d1b">' . "\n";
 	},
 	1
+);
+
+// The fonts the first screen needs start loading with the page.
+add_action(
+	'wp_head',
+	static function (): void {
+		$fonts = array( 'newsreader-normal-latin.woff2', 'inter-tight-latin.woff2' );
+		if ( is_front_page() ) {
+			$fonts[] = 'newsreader-italic-latin.woff2';
+		}
+		foreach ( $fonts as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) ) );
+		}
+	},
+	2
 );
 
 // The mark's icons (same files as the app) until a Site Icon is chosen in the Customizer.
@@ -170,10 +196,10 @@ function astrolabe_primary_links(): void {
 	}
 }
 
-/* ---------------- Nothing from other sites but the fonts ---------------- */
+/* ---------------- Nothing from other sites ---------------- */
 
-// WordPress' emoji script fetches images from s.w.org; the site shows no emoji, and the
-// Privacy Policy names Bunny Fonts as the only other host a visitor's browser talks to.
+// WordPress' emoji script fetches images from s.w.org; the site shows no emoji, and since
+// the fonts and GSAP are served with the theme, a visitor's browser talks to no other host.
 add_action(
 	'init',
 	static function (): void {

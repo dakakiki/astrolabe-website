@@ -65,7 +65,7 @@ Bez ACF-a sajt se i dalje prikazuje ceo, sa podrazumevanim tekstovima.
 - Kanonsko preusmerenje je naše (`redirect_canonical` u `inc/legal.php`): `www` → apex i `/legal/terms` → `/legal/terms/` (301, upit ostaje); WordPress-ovo pogađanje adrese je isključeno, jer za ove strane nema posta.
 - Aplikacija sve svoje linkove na ove dokumente vodi ovde (`SITE_URL`), a njena stara adresa `/legal/{dokument}` preusmerava ovde. Freemius prodavnica ima isti link na Terms.
 - Footer → „Legal“ (bez menija *Footer — legal*) vodi na ove strane.
-- Privacy Policy pokriva i sajt: bez kolačića i analitike, fontovi sa Bunny Fonts, server logovi. Zato sajt ne učitava ništa drugo sa tuđih adresa — WordPress emoji skripta (s.w.org) je isključena u `inc/setup.php`. Ako se doda analitika ili nešto spoljno, mora nova verzija Privacy Policy u aplikaciji.
+- Privacy Policy pokriva i sajt: bez kolačića i analitike, server logovi (i fontovi sa Bunny Fonts — od 10. 12. 2026 su u temi, tekst čeka ispravku; vidi „Logo i fontovi“). Sajt ne učitava ništa sa tuđih adresa — WordPress emoji skripta (s.w.org) je isključena u `inc/setup.php`, a fontovi i GSAP su u temi. Ako se doda analitika ili nešto spoljno, mora nova verzija Privacy Policy u aplikaciji.
 
 ## SEO: Yoast SEO (4. 12. 2026)
 
@@ -85,7 +85,24 @@ Preporuka: **Koko Analytics** u režimu **bez kolačića** — podaci ostaju u b
 
 - `node prototype/tools/logos.mjs` (iz korena repoa) ponovo pravi sve logo fajlove i upisuje ih u `assets/logo/` ove teme: znak (`mark-a-sprite.svg`, `astrolabe-a-*.svg`), wordmark i horizontalni lockup u krivama (`astrolabe-wordmark-*`, `astrolabe-lockup-*`, Newsreader Medium), `favicon.svg`. PNG/ICO (`favicon.ico`, `apple-touch-icon.png`, `astrolabe-icon-192/512.png`) su izvezeni iz istih SVG-ova. Ne menjaj SVG ručno.
 - Isti znak i ikonice koristi aplikacija (`BrandMark.vue`, `public/favicon.*`).
-- Fontovi (OFL) se učitavaju sa Bunny Fonts (EU, bez kolačića), kao u aplikaciji.
+- **Fontovi su u temi** (od 10. 12. 2026, ranije Bunny Fonts): `assets/fonts/` — Newsreader, Inter Tight i IBM Plex Mono preuzeti sa Google Fonts (SIL OFL 1.1, licence `OFL-*.txt` uz fajlove), podskupovi latin i latin-ext kao woff2, `fonts.css` sa istim `unicode-range` kao Google. Newsreader i Inter Tight su varijabilni (jedan fajl po stilu pokriva sve debljine), IBM Plex Mono je po debljini (400, 500). `inc/setup.php` ih učitava i preload-uje fajlove za prvi ekran; isti `fonts.css` koristi i editor stranica i prototip. Ponovno preuzimanje: CSS sa `https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap` (sa modernim User-Agent-om), pa fajlovi latin i latin-ext iz njega.
+- Sajt tako ne šalje nijedan zahtev na tuđe adrese. **Privacy Policy (tačke 4 i 5, u repou aplikacije) i dalje pominje Bunny Fonts** — treba je ažurirati kada ova tema ode na produkciju.
+
+## Animacije (GSAP, 10. 12. 2026)
+
+- **GSAP 3.15.1** (besplatan, „no charge“ licenca, https://gsap.com/standard-license — zabranjeno je samo praviti alat koji se takmiči sa Webflow-om) u `assets/vendor/gsap/`: jezgro, ScrollTrigger, DrawSVGPlugin, SplitText (~130 KB). Preuzeto sa npm-a (`npm pack gsap@3.15.1`); licencna zaglavlja su u fajlovima. Nova verzija: isti postupak, četiri fajla, pa `ASTROLABE_GSAP` u `inc/setup.php`.
+- Učitava se **samo na početnoj strani** (`is_front_page()`), zajedno sa `assets/js/motion.js`. Pravne i ostale strane ostaju bez njega.
+- `assets/js/site.js` crta točkove karte u imenovanim grupama (znaci, kuće, uglovi, aspekti, planete, tranziti) i objavljuje ih na `window.astrolabeCharts`; bez `motion.js` karta je odmah gotova.
+- `motion.js` je samo ukras nad stranom koja je potpuna i bez njega:
+  - **nebo:** zvezde koje trepere u sloju fiksiranom za prozor (kao zvezdano polje ispod njih), pa sadržaj skroluje preko neba koje stoji — samo noću; zvezde padalice nema (korisnik, 10. 12. 2026);
+  - **hero:** zaglavlje, naslov reč po reč (SplitText), makETa profila, točak se sam iscrtava (zodijak, kuće, ose, planete putuju zodijakom do svojih stepeni, aspekti), pozadinski točak se sporo okreće;
+  - **karte (#charts):** točak se iscrta kad dođe na ekran; na širokom ekranu (≥ 1081 px, dve kolone) zatim u petlji pokazuje četiri činjenice pored sebe, dok je sekcija na ekranu: tropski → siderički (Lahiri 23°44′, znaci se okrenu ispod planeta, stepeni se preračunaju) i nazad; Placidus → Whole Sign → Equal → Placidus; bez vremena rođenja (kuće i ose se povuku, Mesec kao luk dana 29° Gemini – 12° Cancer, bez Mesečevih aspekata, kao u aplikaciji); Bristol sa letnjim računanjem vremena tog dana i Tromsø (Porphyry). Ništa se ne kači za skrol (korisnik: kačenje je ostavljalo prazan prostor ispod); mišem na činjenicu ili točak petlja zastane;
+  - mišem preko planete: njeni aspekti i partneri ostaju, ostalo se povuče, a natpis kaže npr. „Saturn 5°06′ Aquarius · House 4“;
+  - ostale sekcije: alati u „sedam mesta“ doleću, lebde i imaju diskretan sjaj koji diše, isprekidane linije teku ka znaku; tabela funkcija se puni ćeliju po ćeliju (svetlo prati miš); vremenska linija ulazi redom od prve do poslednje stavke uz liniju koja raste, „Today“ pulsira; paketi se dižu, cene se odbroje, svetlo pređe preko istaknutog paketa; trial kartica i koraci ulaze; FAQ se glatko otvara i zatvara (`<details>` ostaje izvorni);
+  - poštuje „Reduce motion“ (tada nema animacija), radi i bez miša; animacije van ekrana su pauzirane.
+- **Ne kačiti (pin) sekcije:** ScrollTrigger pin dodaje visinu strani, pa okidači sekcija ispod njega, napravljeni pre pina, okidaju prerano (zato trial, cene i FAQ isprva „nisu imali animacije“).
+- Eyebrow natpisi su bez crtica levo i desno (korisnik, 10. 12. 2026).
+- Glava strane (samo početna) dodaje `.js-motion`, koji sakriva hero dok ulaz ne počne; ako `motion.js` ne krene za 4 s, klasa se sama skida. `#content` ima `overflow-x: clip`, da elementi koji ulaze sa strane ne prave bočno skrolovanje na telefonu.
 
 ## Fajlovi
 
@@ -106,6 +123,9 @@ page.php, index.php, 404.php
 template-parts/sprites.php   znak i ikonice (inline SVG)
 assets/css/site.css    stilovi (tokeni iz aplikacije) + WordPress deo na kraju
 assets/css/editor.css  izgled teksta u editoru stranica
-assets/js/site.js      tema noć/dan, meni, točak karte
+assets/js/site.js      tema noć/dan, meni, točak karte (grupe za animaciju, window.astrolabeCharts)
+assets/js/motion.js    animacije početne strane (GSAP)
+assets/vendor/gsap/    GSAP 3.15.1: jezgro, ScrollTrigger, DrawSVGPlugin, SplitText
+assets/fonts/          Newsreader, Inter Tight, IBM Plex Mono (woff2, OFL) i fonts.css
 theme.json             paleta i fontovi u editoru (bez proizvoljnih boja)
 ```
