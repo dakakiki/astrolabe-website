@@ -102,6 +102,7 @@ Preporuka: **Koko Analytics** u režimu **bez kolačića** — podaci ostaju u b
   - poštuje „Reduce motion“ (tada nema animacija), radi i bez miša; animacije van ekrana su pauzirane.
 - **Ne kačiti (pin) sekcije:** ScrollTrigger pin dodaje visinu strani, pa okidači sekcija ispod njega, napravljeni pre pina, okidaju prerano (zato trial, cene i FAQ isprva „nisu imali animacije“).
 - Eyebrow natpisi su bez crtica levo i desno (korisnik, 10. 12. 2026).
+- Dugmad ne prate kursor: „magnetni“ efekat na plavim dugmadima je uklonjen (korisnik, 10. 12. 2026: „potpuno pogrešno“). Od efekata za miš ostali su nagib makete u hero-u, svetlo preko tabele funkcija i isticanje planete na točku.
 - Tabovi u maketi profila (hero) se tamo gde ne staju (telefon) prevlače sa strane na stranu (`overflow-x`, bez trake za skrol); `site.js` dodaje `more-left` / `more-right`, pa se ivica meko gasi tamo gde ima još tabova, umesto da reč bude presečena (korisnik, 10. 12. 2026).
 - Glava strane (samo početna) dodaje `.js-motion`, koji sakriva hero dok ulaz ne počne; ako `motion.js` ne krene za 4 s, klasa se sama skida. `#content` ima `overflow-x: clip`, da elementi koji ulaze sa strane ne prave bočno skrolovanje na telefonu.
 

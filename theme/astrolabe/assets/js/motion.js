@@ -701,23 +701,6 @@
         });
     }
 
-    /** Main buttons lean a little towards the pointer. */
-    function magnetic(on) {
-        $$('.hero .btn-primary, .closing .btn-primary, .trial-card .btn-primary').forEach((btn) => {
-            const x = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3.out' });
-            const y = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3.out' });
-            on(btn, 'pointermove', (e) => {
-                const b = btn.getBoundingClientRect();
-                x((e.clientX - b.left - b.width / 2) * 0.25);
-                y((e.clientY - b.top - b.height / 2) * 0.35);
-            });
-            on(btn, 'pointerleave', () => {
-                x(0);
-                y(0);
-            });
-        });
-    }
-
     /** A soft light follows the pointer over the feature table. */
     function featuresSpotlight(on) {
         const grid = $('.features');
@@ -772,7 +755,6 @@
         const bag = [];
         const on = listener(bag);
         safely('tilt', () => heroTilt(on));
-        safely('magnetic', () => magnetic(on));
         safely('spotlight', () => featuresSpotlight(on));
         safely('hover', () => {
             wheelHover(charts.hero, $('.hero .mock-wheel'), on);
