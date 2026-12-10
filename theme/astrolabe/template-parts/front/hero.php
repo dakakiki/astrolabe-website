@@ -28,7 +28,6 @@ $vs = '&#xFE0E;'; // text form of a symbol, never an emoji
 		</div>
 
 		<div class="hero-visual">
-			<svg class="wheel-art" viewBox="0 0 400 400" aria-hidden="true" data-wheel-art></svg>
 			<figure class="mock" aria-label="<?php esc_attr_e( 'AstroLabe client profile, with the natal chart and what is coming up', 'astrolabe' ); ?>">
 				<div class="mock-bar">
 					<?php echo astrolabe_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

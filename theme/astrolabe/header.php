@@ -19,6 +19,13 @@ defined( 'ABSPATH' ) || exit;
 <?php get_template_part( 'template-parts/sprites' ); ?>
 <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'astrolabe' ); ?></a>
 
+<?php if ( is_front_page() ) : ?>
+	<?php // The front page's backdrop: the wheel graphic (and, with motion.js, twinkling stars) fixed to the window. ?>
+	<div class="page-bg" aria-hidden="true">
+		<svg class="wheel-art" viewBox="0 0 400 400" data-wheel-art></svg>
+	</div>
+<?php endif; ?>
+
 <div class="site">
 	<header class="site-header" id="top">
 		<div class="wrap">

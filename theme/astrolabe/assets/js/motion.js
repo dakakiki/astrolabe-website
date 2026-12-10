@@ -207,7 +207,7 @@
         if (!hero) return;
         const copy = $('.copy', hero);
         const mock = $('.mock', hero);
-        const art = $('.wheel-art', hero);
+        const art = $('.page-bg .wheel-art'); // the backdrop, fixed to the window
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
         tl.from($$('.site-header .lockup, .site-header .site-nav a, .site-header .header-actions > *'), { autoAlpha: 0, y: -12, duration: 0.6, stagger: 0.04 }, 0);
@@ -217,12 +217,11 @@
         tl.from($$('.hero-cta .btn', copy), { autoAlpha: 0, y: 16, duration: 0.7, stagger: 0.08 }, 0.75);
         tl.from($$('.hero-notes li', copy), { autoAlpha: 0, x: -10, duration: 0.6, stagger: 0.08 }, 0.95);
 
+        // The backdrop wheel draws itself once, then keeps turning slowly behind the whole page.
         if (art) {
-            gsap.set(art, { xPercent: -50, yPercent: -50 });
             tl.from(art, { autoAlpha: 0, scale: 0.85, rotation: -25, duration: 2.2, ease: 'expo.out' }, 0);
             tl.from($$('.art-web line', art), { drawSVG: '50% 50%', duration: 1.6, stagger: 0.02, ease: 'power2.inOut' }, 0.4);
-            tl.add(() => whileVisible(gsap.to(art, { rotation: '+=360', duration: 360, ease: 'none', repeat: -1 }), hero));
-            gsap.to(art, { yPercent: -38, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+            tl.add(() => gsap.to(art, { rotation: '+=360', duration: 360, ease: 'none', repeat: -1 }));
         }
 
         if (mock) {
@@ -265,7 +264,7 @@
         svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('viewBox', '0 0 1000 600');
         svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-        document.body.prepend(svg);
+        ($('.page-bg') || document.body).prepend(svg);
         let seed = 7;
         const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
         for (let i = 0; i < 44; i++) {
@@ -364,9 +363,10 @@
      * it one after another, in a loop that runs only while the section is on screen
      * — the zodiac turning to sidereal and back, the cusps moving through three
      * house systems, the chart without a birth time (no houses, the Moon as the
-     * span of its day), and the birthplace with its clock on that day. Nothing is
-     * pinned and the page does not wait for it; pointing at a fact or the wheel
-     * holds the loop where it is.
+     * span of its day), and the birthplace with its clock on that day. The star
+     * before a fact lights up while the wheel shows it. Nothing is pinned and the
+     * page does not wait for it; pointing at a fact or the wheel holds the loop
+     * where it is.
      */
     function chartsTour(on) {
         const section = $('#charts');
@@ -390,24 +390,30 @@
             caption.set('zodiac', aya > LAHIRI_1991 / 2 ? 'Sidereal · Lahiri' : 'Tropical');
         };
 
-        const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.2, defaults: { ease: 'power2.inOut' } });
+        const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.8, defaults: { ease: 'power2.inOut' } });
         const hold = (seconds) => tl.to({}, { duration: seconds });
+        // Only the star before the fact shows where the wheel is; the text itself stays as it is.
         const focus = (i) => {
-            tl.to(facts, { opacity: (k) => (k === i ? 1 : 0.32), duration: 0.5 });
-            tl.to(stars, { scale: (k) => (k === i ? 1.5 : 1), rotation: (k) => (k === i ? 90 : 0), transformOrigin: '50% 50%', duration: 0.5 }, '<');
+            tl.to(stars, {
+                opacity: (k) => (k === i ? 1 : 0.22),
+                scale: (k) => (k === i ? 1.5 : 1),
+                rotation: (k) => (k === i ? 90 : 0),
+                transformOrigin: '50% 50%',
+                duration: 0.3,
+            });
         };
 
         // 1 · Tropical → sidereal (Lahiri) → tropical: the signs turn under the planets.
         focus(0);
         const aya = { v: 0 };
-        tl.to(aya, { v: LAHIRI_1991, duration: 1.6, onUpdate: () => sidereal(aya.v) });
-        hold(1.6);
-        tl.to(aya, { v: 0, duration: 1.4, onUpdate: () => sidereal(aya.v) });
-        hold(0.4);
+        tl.to(aya, { v: LAHIRI_1991, duration: 0.9, onUpdate: () => sidereal(aya.v) });
+        hold(1.3);
+        tl.to(aya, { v: 0, duration: 0.8, onUpdate: () => sidereal(aya.v) });
+        hold(0.3);
 
         // 2 · Placidus → Whole Sign → Equal → Placidus.
         focus(1);
-        tl.to(onAngles, { opacity: 1, duration: 0.3 }, '<');
+        tl.to(onAngles, { opacity: 1, duration: 0.25 }, '<');
         [
             [m.placidus, m.wholeSign, 'Whole Sign'],
             [m.wholeSign, m.equal, 'Equal'],
@@ -417,40 +423,39 @@
             const before = caption.houseFor(from);
             tl.to(p, {
                 t: 1,
-                duration: 1.3,
+                duration: 0.75,
                 onUpdate: () => {
                     m.setCusps(lerpCusps(from, to, p.t));
                     caption.set('houses', p.t > 0.5 ? name : before);
                 },
             });
-            hold(1.1);
+            hold(0.8);
         });
-        tl.to(onAngles, { opacity: 0, duration: 0.3 });
+        tl.to(onAngles, { opacity: 0, duration: 0.25 });
 
         // 3 · No birth time: no angles or houses, and the Moon as the span of its day.
         focus(2);
         tl.addLabel('unknown', '<');
-        tl.to(quiet, { opacity: 0.08, duration: 0.7 }, 'unknown');
-        tl.to(moonParts, { opacity: 0, duration: 0.6 }, 'unknown');
-        tl.fromTo(m.moonSpan, { opacity: 0, drawSVG: '50% 50%' }, { opacity: 0.55, drawSVG: '0% 100%', duration: 0.9 }, 'unknown+=0.2');
-        hold(2.6);
+        tl.to(quiet, { opacity: 0.08, duration: 0.45 }, 'unknown');
+        tl.to(moonParts, { opacity: 0, duration: 0.4 }, 'unknown');
+        tl.fromTo(m.moonSpan, { opacity: 0, drawSVG: '50% 50%' }, { opacity: 0.55, drawSVG: '0% 100%', duration: 0.6 }, 'unknown+=0.15');
+        hold(2);
         tl.addLabel('known');
-        tl.to(m.moonSpan, { opacity: 0, duration: 0.6 }, 'known');
-        tl.to(moonParts, { opacity: (i, n) => baseOpacity(n), duration: 0.6 }, 'known');
-        tl.to(quiet, { opacity: (i, n) => baseOpacity(n), duration: 0.7 }, 'known');
+        tl.to(m.moonSpan, { opacity: 0, duration: 0.4 }, 'known');
+        tl.to(moonParts, { opacity: (i, n) => baseOpacity(n), duration: 0.4 }, 'known');
+        tl.to(quiet, { opacity: (i, n) => baseOpacity(n), duration: 0.45 }, 'known');
 
         // 4 · The birthplace, its clock on the birth date, and the polar case.
         focus(3);
-        tl.fromTo(chips[0], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6 }, '<');
-        tl.fromTo(chips[1], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6 }, '<0.6');
-        hold(3.2);
-        tl.to(chips, { autoAlpha: 0, duration: 0.5 });
-        tl.to(facts, { opacity: 1, duration: 0.6 }, '<');
-        tl.to(stars, { scale: 1, rotation: 0, duration: 0.6 }, '<');
+        tl.fromTo(chips[0], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45 }, '<');
+        tl.fromTo(chips[1], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45 }, '<0.4');
+        hold(2.4);
+        tl.to(chips, { autoAlpha: 0, duration: 0.35 });
+        tl.to(stars, { opacity: 1, scale: 1, rotation: 0, duration: 0.35 }, '<');
 
         // The caption names the state while the Moon is shown as a span.
-        const unknownFrom = tl.labels.unknown + 0.3;
-        const unknownTo = tl.labels.known + 0.3;
+        const unknownFrom = tl.labels.unknown + 0.2;
+        const unknownTo = tl.labels.known + 0.2;
         tl.eventCallback('onUpdate', () => caption.set('time', tl.time() > unknownFrom && tl.time() < unknownTo ? `Birth time unknown · ${m.moonSpanText}` : ''));
 
         // Runs while the section is on screen and nobody is pointing at it; starts after the build.
@@ -460,7 +465,7 @@
         const update = () => (visible && built && !held ? tl.resume() : tl.pause());
         spotBuild.eventCallback('onComplete', () => {
             built = true;
-            gsap.delayedCall(0.8, update);
+            gsap.delayedCall(0.4, update);
         });
         ScrollTrigger.create({
             trigger: visual,
@@ -671,12 +676,6 @@
     function closingScene() {
         const section = $('.closing');
         if (!section) return;
-        const art = $('.wheel-art', section);
-        if (art) {
-            gsap.set(art, { xPercent: -50, yPercent: -50 });
-            gsap.from(art, { scale: 0.6, autoAlpha: 0, duration: 2, ease: 'expo.out', scrollTrigger: once(section, 'top 80%') });
-            whileVisible(gsap.to(art, { rotation: -360, duration: 420, ease: 'none', repeat: -1 }), section);
-        }
         splitReveal($('h2', section), { trigger: section });
         gsap.from($$(':scope > .wrap > p, :scope > .wrap > .hero-cta', section), { autoAlpha: 0, y: 20, duration: 0.9, stagger: 0.15, delay: 0.3, ease: 'power3.out', scrollTrigger: once(section, 'top 75%') });
     }

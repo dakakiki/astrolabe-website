@@ -556,15 +556,40 @@ p {
     position: relative;
 }
 
-.hero-visual .wheel-art {
+/* The wheel graphic is the front page's fixed backdrop (.page-bg, header.php). */
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/*
+ * Placed without a transform, so the motion can turn it about its centre. The centre
+ * is where the hero had it, about 104px left of the middle of the window, and the
+ * wheel is raised under the header so that about 60% of its outer ring (r 196 of
+ * 200) shows below the 72px header.
+ */
+.page-bg .wheel-art {
     position: absolute;
     width: 760px;
+    height: 760px;
     max-width: none;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    left: calc(50% - 484px);
+    top: -232px;
+    transform-origin: 50% 50%;
     opacity: 0.16;
-    pointer-events: none;
+}
+
+@media (max-width: 1080px) {
+    .page-bg .wheel-art {
+        width: 640px;
+        height: 640px;
+        left: calc(50% - 320px);
+        top: -184px;
+        opacity: 0.1;
+    }
 }
 
 .hero-visual::before {
@@ -1521,17 +1546,6 @@ p {
     overflow: hidden;
 }
 
-.closing .wheel-art {
-    position: absolute;
-    width: 900px;
-    max-width: none;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0.1;
-    pointer-events: none;
-}
-
 .closing h2 {
     font-size: clamp(38px, 5vw, 64px);
     line-height: 1.05;
@@ -2118,7 +2132,7 @@ p {
 /* Until the hero's entrance starts (the head script adds .js-motion and removes it after 4 s at the latest). */
 .js-motion .hero .copy > *,
 .js-motion .hero .mock,
-.js-motion .hero .wheel-art,
+.js-motion .page-bg .wheel-art,
 .js-motion .site-header .lockup,
 .js-motion .site-header .site-nav a,
 .js-motion .site-header .header-actions > * {
